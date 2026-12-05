@@ -132,7 +132,7 @@ const state=()=>{
                s.bareQtb===0 && s.preTb===3 &&
                s.lbCells===6 && s.lbSpark===24 && s.lbZero===0 && s.lbFt>60 &&
                s.groRungs===5 && s.groAt===1 && s.groBtns===5 && s.groLog>30 &&
-               s.ecBlocks===8 && s.ecOn===8 && s.ecVd>60 &&
+               s.ecBlocks===8 && s.ecOn===8 && s.ecVd>60 && s.ecMarked===8 &&
                s.nmRows>0 && s.nmRows<=7 && s.nmN>0;
     if(!ok)fail++;
     console.log(`${ok?'PASS':'FAIL'} ${w}x${h}  sw=${s.sw}/${s.cw} dupes=${s.dupes.length} reveal-left=${s.revealLeft}`);

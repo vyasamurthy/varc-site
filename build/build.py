@@ -215,6 +215,11 @@ assert_("no edit that leaves the chain intact" in low,
         "propagation is the point of hash chaining")
 assert_("unverifiable rather than wrong" in low,
         "the honest downstream finding is the point of the tamper demo")
+# the chain demo must retry rather than fire once — a visitor scrolling past
+# at the wrong moment otherwise sees the chain built and never sees it break
+assert_("Wait for the panel to actually be on screen" in src,
+        "the chain demo must wait for visibility, not fire once")
+
 assert_("that is the number nobody records" in low,
         "the near-miss framing is missing")
 assert_("not a customer figure" in low,

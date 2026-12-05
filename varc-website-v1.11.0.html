@@ -3672,9 +3672,9 @@ function grp(n){return n.toLocaleString("en-US");}
     paint();
   }
 
-  function riskyTurn(){
+  function riskyTurn(forced){
     if(S.lv===4)return;
-    S.bev=0.30+Math.random()*0.52;
+    S.bev = typeof forced==="number" ? forced : 0.30+Math.random()*0.52;
     S.clean=0;
     if(S.bev>=0.75){
       stopTimer();
@@ -3738,7 +3738,9 @@ function grp(n){return n.toLocaleString("en-US");}
     }
     /* riskyTurn itself grows S.seen, so the hand-off has to be tracked on a
        real click rather than inferred from state the script changes */
-    var script=[riskyTurn,cleanTurn,cleanTurn];
+    /* the opening move is pinned into the hold band: the review window is
+       what this section is about, and a random draw sometimes skipped it */
+    var script=[function(){riskyTurn(0.61);},cleanTurn,cleanTurn];
     var i=0;
     (function nxt(){
       if(i>=script.length||userActed)return;
@@ -3885,12 +3887,23 @@ function grp(n){return n.toLocaleString("en-US");}
   onView(root,function(){
     reveal(function(){
       if(reduce){tamper();verify();return;}
-      /* show the failure once, unattended; a click takes over from there */
-      setTimeout(function(){
-        if(!visible(root)||tampered)return;
-        tamper();
-        setTimeout(function(){ if(visible(root))verify(); },1500);
-      },2200);
+      /* Wait for the panel to actually be on screen rather than firing once
+         and giving up: a visitor scrolling past at the wrong moment got the
+         chain built and never saw it break. */
+      var waited=0;
+      (function arm(){
+        if(tampered)return;
+        if(!visible(root)&&waited<60000){waited+=600;setTimeout(arm,600);return;}
+        setTimeout(function(){
+          if(tampered)return;
+          if(!visible(root)){setTimeout(arm,600);return;}
+          tamper();
+          (function v(){
+            if(!visible(root)){setTimeout(v,600);return;}
+            verify();
+          })();
+        },1800);
+      })();
     });
   });
 })();
