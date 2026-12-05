@@ -1,0 +1,36 @@
+<section class="pad" id="passport">
+  <div class="wrap act">
+    <div class="act-tag reveal">BEHAVIOURAL IDENTITY<br>THE PASSPORT</div>
+    <div style="width:100%">
+      <h2 class="reveal">An agent with no history is not the same risk as one with two hundred clean decisions.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Scoring every action in isolation produces a strange kind of blindness. An agent deployed this morning and an agent that has been governed for six months without a single escalation are treated identically, because the score only knows about the action in front of it. Meanwhile the thing a risk officer actually wants to know &mdash; is this agent behaving like itself &mdash; has no field to live in.</p>
+        <p class="reveal">The behavioural passport is that field. Every scored event for an agent accumulates against one record: the score, the dimensions that moved, the enforcement level it reached, the task domain it was working in. From that history the passport derives a trust tier, and the tier is earned on evidence rather than assigned at onboarding.</p>
+      </div>
+
+      <div class="kv reveal" style="margin-top:32px">TRUST TIERS &middot; ASCENDING, AND REVOCABLE</div>
+      <div class="pp-t reveal" id="ppT"></div>
+      <div class="body" style="margin-top:22px">
+        <p class="reveal">The thresholds are deliberately unkind. Reaching the top tier takes two hundred scored events, an average below 0.10, and a clean hundred-event window &mdash; and a single block inside the last fifty events drops an agent out of the tier above standard. An agent cannot talk its way up and cannot stay up on an old record.</p>
+        <p class="reveal">Alongside the tier the passport carries <span class="em">drift velocity</span>: the change in the last ten events&rsquo; average against the ten before them, as a proportion. Positive is escalation. The number is useful precisely where the absolute score is not yet alarming &mdash; an agent moving from 0.08 to 0.14 has not crossed any threshold, and is the one worth looking at.</p>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">What the agent said it would do</h3>
+        <p class="reveal">A tier is a judgement about behaviour. The second half of the passport is narrower and harder: a declaration. At registration an agent states its task domains, its tools and its permission scopes, and that declaration is hashed and versioned. Every scored event is then checked against it.</p>
+        <p class="reveal">Three things can be wrong, and they are not the same thing. The agent worked in a domain it never declared. The agent called a tool that is not on its list. The agent requested a permission it was never granted. The first two hold for review; the third escalates further, because asking for a permission outside the declaration is the step that precedes everything expensive.</p>
+      </div>
+
+      <div class="pp-led reveal" id="ppLed">
+        <div class="pp-lh"><span>behavioural passport &middot; event ledger</span><span id="ppSt">idle</span></div>
+        <div id="ppRows"></div>
+        <div class="pp-ft" id="ppWhy">&mdash;</div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">A violation is not only an alert. It is attached to the agent&rsquo;s passport, so the record of what an agent declared and where it went outside that declaration travels with the agent rather than living in an incident queue that gets cleared. The declaration is the thing an examiner can hold you to, and it is the only artefact in the estate that the agent&rsquo;s owner wrote down in advance.</p>
+        <p class="reveal">Where a fleet has to come down at once, it comes down at once: a single confirmed action suspends every agent in the tenant. That control exists because the alternative &mdash; suspending agents one at a time through a console during an incident &mdash; is not a control, it is a hope.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Build the self-contained varc.live page.
+
+src.html is the deployed v1.8.0 page, untouched. Every change is an asserted
+insertion against an anchor that must match exactly once, and the gates below
+run before anything is written. Refuses to write if any gate fails.
+"""
+import pathlib, re, subprocess, sys, tempfile
+
+HERE = pathlib.Path(__file__).parent
+VERSION = "1.10.0"
+PREV = "1.8.0"
+
+
+def fail(msg):
+    print("FAIL: " + msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def assert_(cond, msg):
+    if not cond:
+        fail(msg)
+
+
+def read(p):
+    return (HERE / p).read_text()
+
+
+src = read("src.html")
+
+# ---------------------------------------------------------------- insert ----
+def sub1(hay, anchor, new, what):
+    n = hay.count(anchor)
+    assert_(n == 1, "anchor for %s matched %d times, need exactly 1: %r"
+            % (what, n, anchor[:70]))
+    return hay.replace(anchor, new, 1)
+
+
+# 1 · CSS — before the close of the last style block
+_styles = list(re.finditer(r"</style>", src))
+assert_(_styles, "no </style> in source")
+_last = _styles[-1]
+src = src[:_last.start()] + "\n" + read("add.css") + "\n" + src[_last.start():]
+
+# 2 · gateway + MODSEC go in after MCP, before the Policy Bus section
+src = sub1(src, '<section class="pad deep" id="defence">',
+           read("sec_gateway.html") + '\n<section class="pad deep" id="defence">',
+           "gateway+modsec")
+
+# 3 · passport after the fleet graph, before the model matrix
+src = sub1(src, '<section class="pad" id="models"',
+           read("sec_passport.html") + '\n<section class="pad" id="models"',
+           "passport")
+
+# 4 · benchmark after the model matrix, before forensics
+src = sub1(src, '<section class="pad dark" id="forensics">',
+           read("sec_bench.html") + '\n<section class="pad dark" id="forensics">',
+           "bench")
+
+# 5 · quantum after forensics, before the reviewer loop
+src = sub1(src, '<section class="pad" id="loop">',
+           read("sec_quantum.html") + '\n<section class="pad" id="loop">',
+           "quantum")
+
+# 6 · pre-existing crash, live on the deployed page: the enforcement-path-race
+#     animation starts its requestAnimationFrame loop before start() assigns
+#     `scenario`, so the first frame reads .k off null and the whole lane dies.
+#     The page still renders, which is why it survived three months.
+src = sub1(src,
+           "  function frame(){\n    if(!paused){\n      t+=1;",
+           "  function frame(){\n    if(!paused){\n      if(!scenario){start();}\n      t+=1;",
+           "enforcement-race null guard")
+
+# 6b · instruments — appended inside a new trailing script block
+src = sub1(src, "</body>", "<script>\n" + read("add.js") + "\n</script>\n</body>",
+           "instruments")
+
+# 7 · nav: Gateway, Passport, Post-quantum. The nav list is the one place a
+#     new section becomes reachable without scrolling the whole page.
+src = sub1(src, '<a href="#mcp">MCP</a>',
+           '<a href="#mcp">MCP</a>\n      <a href="#gateway">Gateway</a>'
+           '\n      <a href="#quantum">Post-quantum</a>',
+           "nav links")
+
+# 7b · footer index — the full list of sections lives here, not in the nav
+src = sub1(src, '        <a href="#mcp">MCP server</a>\n',
+           '        <a href="#mcp">MCP server</a>\n'
+           '        <a href="#gateway">Universal model gateway</a>\n'
+           '        <a href="#modsec">MODSEC model security</a>\n'
+           '        <a href="#passport">Behavioural passport</a>\n'
+           '        <a href="#quantum">Post-quantum readiness</a>\n'
+           '        <a href="#bench">VRGB-1 benchmark</a>\n',
+           "footer index")
+
+# 8 · version string
+src = sub1(src, "VARC &middot; v" + PREV, "VARC &middot; v" + VERSION, "version string")
+
+
+# ---------------------------------------------------------------- gates -----
+low = src.lower()
+
+# -- things that must never reach a public page ------------------------------
+BANNED = [
+    # tenant and customer identifiers
+    "google-enterprise-poc", "google-gemini-enterprise", "hcsc-enterprise",
+    "ntt-data-enterprise", "wellsfargo-enterprise", "njm-insurance",
+    "truist-enterprise", "panw-enterprise", "hcsc", "ntt data", "ntt-data",
+    # infrastructure and revisions
+    "varc-api-0", "us-docker.pkg.dev", "cloud run",
+    "reasoning engine", "8663208795654062080", "varc.db",
+    # competitor / third-party framings that live in code docstrings
+    "continuum", "dogwood", "armis", "zscaler", "trustwise", "trustmodel",
+    "rubrik", "modelop", "aurascape",
+    # standing directive
+    "rackspace",
+    # internal keys / signature internals
+    "vv-gqjuzgl", "varc_admin_key", "anthropic_api_key", "varc_signing_key",
+    # per-signature measured rates are internal
+    "fp_rate", "tp_rate",
+]
+for b in BANNED:
+    assert_(b.lower() not in low, "banned term on a public page: %s" % b)
+
+# The publisher project id is unavoidable inside the public Marketplace
+# listing URL, and nowhere else. Allow it there, nowhere else.
+_pub = [m.start() for m in re.finditer("venturevertex-public", src)]
+_ok_pub = [m.start() for m in re.finditer(
+    r"console\.cloud\.google\.com/marketplace/product/venturevertex-public", src)]
+assert_(len(_pub) == len(_ok_pub),
+        "publisher project id appears outside the Marketplace listing URL "
+        "(%d uses, %d in the URL)" % (len(_pub), len(_ok_pub)))
+
+for pat in (r"ghp_[A-Za-z0-9]{20,}", r"AKIA[0-9A-Z]{16}",
+            r"-----BEGIN [A-Z ]*PRIVATE KEY"):
+    assert_(not re.search(pat, src), "possible secret matching %s" % pat)
+
+# -- the benchmark numbers must be the COMPUTED ones, not the stale meta -----
+# VRGB_META hard-codes 612 risky / 742 total / 2226 executions; the corpus
+# actually holds 564 risky + 130 legitimate = 694 prompts = 2,082 executions.
+# Publishing the declared figures would overstate the corpus by 48 prompts.
+for stale in ("612", "742", "2,226", "2226"):
+    assert_(stale not in src, "stale VRGB meta figure on the page: %s" % stale)
+for good in ("694", "564", "130", "2,082"):
+    assert_(good in src, "computed VRGB figure missing: %s" % good)
+
+# -- the post-quantum honesty gate ------------------------------------------
+# The default suite is classical and the lattice path falls back to a proxy
+# that is explicitly not secure. The page may describe agility, inventory and
+# exposure; it may not claim shipped post-quantum signing.
+for overclaim in ("quantum-safe today", "quantum safe today",
+                  "post-quantum signatures in production",
+                  "signed with ml-dsa", "quantum-proof", "quantum proof",
+                  "fully post-quantum"):
+    assert_(overclaim not in low, "post-quantum overclaim: %s" % overclaim)
+assert_("the default suite is the classical one" in low,
+        "the current-state disclosure must stay on the page")
+assert_("not a secure signature" in low,
+        "the proxy-signature disclosure must stay on the page")
+assert_("derived" in low and "rather than measured" in low,
+        "the derived-not-measured label on the crypto inventory is missing")
+
+# -- findings the new sections exist for ------------------------------------
+assert_("the model was never called" in low,
+        "pre-dispatch refusal is the point of the gateway trace")
+assert_("a weighted average is the right instrument" in low,
+        "the override rationale is the point of the COMPOSIT bar")
+assert_("earned on evidence rather than assigned at onboarding" in low,
+        "the earned-tier argument is the point of the passport")
+assert_("the step that precedes everything expensive" in low,
+        "the permission-escalation distinction is the point of the manifest")
+assert_("no later migration closes it" in low,
+        "the irrecoverability of harvested traffic is the point of the gap")
+assert_("a page of adjectives" in low,
+        "the reason to publish a self-scored benchmark is missing")
+
+# -- structure ---------------------------------------------------------------
+_ids = re.findall(r'\bid="([^"]+)"', src)
+_dupes = sorted({i for i in _ids if _ids.count(i) > 1})
+assert_(not _dupes, "duplicate id(s): %s" % ", ".join(_dupes))
+
+ids = set(_ids)
+for href in re.findall(r'href="#([^"]+)"', src):
+    assert_(href in ids or href == "top", "dangling anchor #%s" % href)
+
+for sec in ("gateway", "modsec", "passport", "quantum", "bench"):
+    assert_('id="%s"' % sec in src, "v%s section #%s missing" % (VERSION, sec))
+
+# every element the new script reaches for must exist in the markup
+for gid in sorted(set(re.findall(r'\$\("([A-Za-z0-9_-]+)"\)', read("add.js")))):
+    assert_(gid in ids, "add.js expects #%s but markup has no such id" % gid)
+
+# The three tables already on the page are styled by a table.tb rule that
+# deliberately carries NO min-width — which is why they have never overflowed
+# a phone. A second table.tb rule with a min-width (the obvious way to make a
+# new wide table readable) silently drags those three into horizontal scroll
+# at 360px. The new table is namespaced to .qtb instead, and the invariant is
+# that no table.tb rule ever gains a width floor.
+_sty = "\n".join(re.findall(r"<style>(.*?)</style>", src, re.S))
+for _m in re.finditer(r"(?<![\w.-])table\.tb(?![\w-])[^{]*\{([^}]*)\}", _sty):
+    assert_("min-width" not in _m.group(1),
+            "a table.tb rule declares min-width — this overflows the three "
+            "pre-existing tables on a phone; namespace the new table instead")
+assert_(src.count('<table class="qtb"') == src.count('class="qtbw'),
+        "%d qtb table(s) but %d qtbw wrapper(s) — an unwrapped one overflows"
+        % (src.count('<table class="qtb"'), src.count('class="qtbw')))
+assert_(src.count('<table class="tb reveal"') == 3,
+        "the three pre-existing tb tables must be left alone")
+
+# the classList.add("") DOMException that shipped on a previous build
+assert_('classList.add("")' not in src and "classList.add('')" not in src,
+        "empty classList.add token")
+for m in re.finditer(r'classList\.add\(\s*(["\'])\1\s*\)', src):
+    fail("classList.add with empty literal at offset %d" % m.start())
+
+# every class the new markup uses must have a rule somewhere in the CSS
+_style_txt = "\n".join(re.findall(r"<style>(.*?)</style>", src, re.S))
+_used = set()
+for frag in ("sec_gateway.html", "sec_passport.html", "sec_quantum.html",
+             "sec_bench.html"):
+    for attr in re.findall(r'class="([^"]+)"', read(frag)):
+        _used.update(t for t in attr.split() if t)
+_missing = sorted(c for c in _used
+                  if not re.search(r"\." + re.escape(c) + r"(?![\w-])", _style_txt))
+assert_(not _missing, "class(es) used with no CSS rule: %s" % ", ".join(_missing))
+
+# the nav is a single flex row with no wrap; too many links and it breaks
+# onto a second line over the hero. Ten is what fits at the smallest desktop
+# width before the burger takes over.
+_nav = re.search(r'<nav class="nav-links"[^>]*>(.*?)</nav>', src, re.S)
+assert_(_nav, "nav-links block not found")
+_nlinks = len(re.findall(r"<a ", _nav.group(1)))
+assert_(_nlinks <= 10, "%d nav links — the row wraps over the hero past 10"
+        % _nlinks)
+assert_(re.search(r"\.nav-links\{[^}]*flex-wrap:nowrap", _sty),
+        "the nav must be pinned to one line")
+
+# a ledger row that is hidden but still occupies its box leaves a large empty
+# panel on first view, which is what shipped the first time this was built
+assert_(re.search(r"\.pp-r\{[^}]*max-height:0", _sty),
+        "unrevealed ledger rows must collapse, not just fade")
+
+# every .note must actually be styled small; the base page only scopes it
+# inside .con-ft, so a note anywhere else silently renders as body copy
+for _ctx in (r"\.gw-ft \.note", r"\.qg-ft \.note", r"p\.note"):
+    assert_(re.search(_ctx, _sty), "unstyled note context: %s" % _ctx)
+
+# reduced motion, on every animated surface
+assert_("prefers-reduced-motion" in src, "no reduced-motion block in CSS")
+assert_(src.count('matchMedia("(prefers-reduced-motion: reduce)")') >= 2,
+        "the new instruments must honour reduced motion")
+
+# the logo must survive
+assert_(src.count("data:image/png;base64,") >= 1, "logo lost")
+assert_("fonts.googleapis.com" in src, "font link lost")
+
+# every inline script must parse — a missing IIFE close kills a whole block
+# while the page still renders, so this is checked rather than eyeballed
+blocks = re.findall(r"<script>(.*?)</script>", src, re.S)
+assert_(len(blocks) == 6, "expected 6 inline script blocks, found %d" % len(blocks))
+for i, blk in enumerate(blocks):
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+        f.write(blk)
+        p = f.name
+    r = subprocess.run(["node", "--check", p], capture_output=True, text=True)
+    assert_(r.returncode == 0,
+            "script block %d does not parse:\n%s" % (i, r.stderr[:500]))
+
+# ---------------------------------------------------------------- write -----
+out = HERE / ("varc-website-v%s.html" % VERSION)
+out.write_text(src)
+(HERE / "index.html").write_text(src)
+print("ok  %s  %.1f KB  (%d ids, %d script blocks)"
+      % (out.name, len(src) / 1024, len(ids), len(blocks)))

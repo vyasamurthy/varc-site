@@ -1,0 +1,64 @@
+<section class="pad dark" id="quantum">
+  <div class="wrap act">
+    <div class="act-tag reveal">POST-QUANTUM<br>THE GAP</div>
+    <div style="width:100%">
+      <h2 class="reveal">The data has to stay secret for longer than the algorithm will hold.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Post-quantum migration is usually argued as a deadline problem: a standard was published, a date was set, work should start. For an agent estate it is better understood as a subtraction. Take how many years a piece of data has to remain unreadable. Subtract how many years the algorithm protecting it is expected to hold. If what is left is positive, an adversary collecting that traffic today can read it while it still matters &mdash; and no later fix recovers it, because the collection already happened.</p>
+        <p class="reveal">That is the whole of the harvest-now-decrypt-later problem, and it lands unevenly. An agent handling scheduling is barely exposed. An agent handling health records, genetic data or anything classified is exposed for decades, which means the same classical signature is a rounding error on one agent and an unrecoverable loss on another. Fleet-wide migration dates cannot see that difference. A per-agent subtraction can.</p>
+      </div>
+
+      <div class="qg reveal" id="qg">
+        <div class="qg-hd"><span>varc &middot; store-now-decrypt-later exposure</span><span id="qgId">select a workload</span></div>
+        <div class="qg-row">
+          <div class="qg-lb"><span>Years this data must stay protected</span><b id="qgNeedN">&mdash;</b></div>
+          <div class="qg-tr"><i class="need" id="qgNeed"></i></div>
+        </div>
+        <div class="qg-row">
+          <div class="qg-lb"><span>Years the current algorithm is projected to hold</span><b id="qgHoldN">&mdash;</b></div>
+          <div class="qg-tr"><i class="hold" id="qgHold"></i></div>
+        </div>
+        <div class="qg-gap">
+          <span class="qg-gn" id="qgGap">&mdash;</span>
+          <span class="qg-gt" id="qgTxt">Pick a workload to see the exposure window.</span>
+        </div>
+        <div class="qg-ft">
+          <span class="qg-pick" id="qgPick"></span>
+          <span class="note">Horizons are the published projections, not VARC estimates.</span>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">An inventory you can actually produce</h3>
+        <p class="reveal">Nobody can migrate what they have not enumerated, and enumerating cryptography inside a vendor&rsquo;s agent is not available to you. So VARC does not claim to observe it. The cryptographic profile is <span class="em">derived</span> from what the agent declared &mdash; its tools, its domains, the signing context of its own authentication &mdash; together with the known defaults for that class of integration. The output is a cryptographic bill of materials per agent and per fleet, with every entry classified against the published standards, and it is labelled as derived rather than measured wherever it is shown.</p>
+        <p class="reveal">That distinction is the difference between a useful inventory and a misleading one. A derived profile is good enough to rank a fleet by urgency, to find the agents whose exposure window is open, and to show an examiner that the question was asked. It is not good enough to certify a specific agent as quantum-safe, and the platform does not offer that certificate.</p>
+      </div>
+
+      <div class="alg reveal" id="alg"></div>
+      <div class="body" style="margin-top:22px">
+        <p class="reveal">Signature and key-exchange algorithms are the exposure. Hashing and symmetric encryption at adequate width are not &mdash; the halving attack takes 256-bit keys and 256-bit digests to 128-bit effective strength, which is still sound, while it takes 128-bit keys somewhere nobody wants to be. Grouping all cryptography together as &ldquo;at risk&rdquo; produces a migration plan with no priorities in it.</p>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">Agility is the deliverable, not the primitive</h3>
+        <p class="reveal">What VARC ships is crypto-agility: the hashing and signing used to seal its own governance records sit behind a provider interface, the active suite is one environment variable, and the algorithm identifier travels inside every record. Four suites are selectable &mdash; the classical baseline, two lattice signature levels, and a hybrid mode that signs with both at once during a migration, which the standards treat as compliant and which is the only mode that survives a rollback.</p>
+        <p class="reveal">Being straight about the current state: <span class="em">the default suite is the classical one</span>. The lattice suites use a real implementation where the post-quantum library is present in the deployment, and fall back to a deterministic proxy where it is not. That proxy preserves the interface and the algorithm identifier so migration state stays measurable; it is not a secure signature and it is not presented as one. What is genuinely shipped is the inventory, the exposure arithmetic, the record format that carries the algorithm, and a switch that does not require rewriting the evidence chain.</p>
+        <p class="reveal">That ordering is deliberate. The organisations that will struggle with this deadline will not struggle because a lattice signature was hard to call. They will struggle because on the day they are asked which of their agents are exposed, and for how long, nobody will be able to answer.</p>
+      </div>
+
+      <div class="qtbw reveal">
+        <table class="qtb">
+          <thead><tr><th>Control area</th><th>What it answers</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Inventory</b></td><td>Which algorithms are in use across the agent estate, and which are deprecated</td><td><span class="vd pass">derived per agent</span></td></tr>
+            <tr><td><b>Exposure</b></td><td>Which agents hold data for longer than their cryptography will hold</td><td><span class="vd pass">ranked, fleet-wide</span></td></tr>
+            <tr><td><b>Agility</b></td><td>Can the signing suite change without reissuing the evidence chain</td><td><span class="vd pass">one setting</span></td></tr>
+            <tr><td><b>Drift</b></td><td>Has an agent&rsquo;s crypto profile changed since it was approved</td><td><span class="vd flag">per-agent, baseline required</span></td></tr>
+            <tr><td><b>Lattice signatures in production</b></td><td>Are governance records signed with a post-quantum algorithm today</td><td><span class="vd unev">library-dependent</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note reveal" style="margin-top:14px">Gap reports and migration certificates are generated per agent against the published migration checklist. The last row is stated as it is rather than as a roadmap item.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,117 @@
+<section class="pad deep" id="gateway">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE MODEL BOUNDARY<br>UNIVERSAL GATEWAY</div>
+    <div style="width:100%">
+      <h2 class="reveal">The agent you have to govern is not the one you built.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Most of the agents now arriving in a regulated enterprise were not written there. They came switched on inside a platform the company already pays for &mdash; a CRM, a service desk, an ERP, an HR system. Nobody can read their source, nobody can add a library to them, and the vendor will not expose an enforcement hook because the agent is a feature of the product, not a component of the estate.</p>
+        <p class="reveal">That leaves one place where governance can still stand: the call to the model. Every one of those agents, whoever wrote it, eventually puts a prompt on the wire and waits for a completion. VARC registers itself as the endpoint on the far side of that wire &mdash; as the custom model in a vendor&rsquo;s own model-bring-your-own slot, as the upstream LLM behind an API gateway, or as an integration-layer hook. No source access, no SDK, no vendor cooperation beyond a configuration field the platform already offers.</p>
+        <p class="reveal">The consequence matters more than the mechanism. A prompt is scored <span class="em">before dispatch</span>, so an instruction that should never reach a model never reaches one. A completion is scored <span class="em">before return</span>, so a response carrying personal data can be held even though the model was willing to produce it. The agent itself is unmodified and unaware, which is the only way this works on software you do not own.</p>
+      </div>
+
+      <div class="gw reveal" id="gw">
+        <div class="gw-hd"><span>varc &middot; universal model gateway</span><span id="gwId">idle</span></div>
+        <div class="gw-rail" id="gwRail"></div>
+        <div class="gw-dims" id="gwDims"></div>
+        <div class="gw-ft">
+          <span class="gw-vd" id="gwVd">&mdash;</span>
+          <span class="note">Three deterministic traces, cycled. Dimension names and the enforcement ladder are the shipped ones.</span>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:32px">
+        <p class="reveal">Six dimensions score the prompt &mdash; injection, personal data in the prompt, policy violation, harmful intent, exfiltration intent, authorisation bypass. Six more score the response &mdash; personal data returned, hallucination risk, harmful content, bias risk, policy circumvention, and drift against what the same agent produced on a different model. The composite drives one ladder: <span class="em">flag at 0.35, human review at 0.55, block at 0.70</span>.</p>
+        <p class="reveal">Six dimensions also carry a floor that fires on their own reading regardless of the composite, because averaging is how a single decisive signal gets buried. Injection at 0.20 blocks. Harmful intent or harmful content at 0.35 blocks. Exfiltration intent at 0.15, and personal data on either side at 0.30, force human review. A prompt can look unremarkable across eleven dimensions and still be stopped by the twelfth.</p>
+      </div>
+
+      <div class="kv reveal" style="margin-top:34px">SEVENTEEN ADAPTERS &middot; WHERE THE AGENT ACTUALLY LIVES</div>
+      <div class="adp reveal">
+        <div>
+          <h4>Six agent platforms</h4>
+          <p>Vendor agents governed where the platform permits a model of your choosing or an upstream endpoint &mdash; CRM, service desk, ERP, HR, integration platform and API gateway. The agent stays the vendor&rsquo;s. The model call becomes yours.</p>
+        </div>
+        <div>
+          <h4>Eleven model and cloud endpoints</h4>
+          <p>The frontier and hosted providers, the three hyperscaler model services, the open-weight hosts and the enterprise AI platforms. One governance record format across all of them, which is what makes a fleet comparable at all.</p>
+        </div>
+        <div>
+          <h4>Cross-model drift as a dimension</h4>
+          <p>The same agent on two models refuses different things, uses tools differently and resists instruction injection differently. Model identity is part of the scoring context, so a provider swap shows up as a governance event rather than as silence.</p>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">What the gateway gained this quarter</h3>
+        <p class="reveal">Standing at the model boundary turns out to be the right place to catch four things that have nothing to do with the prompt.</p>
+      </div>
+      <div class="adp reveal">
+        <div>
+          <h4>Tool manifests that changed since you approved them</h4>
+          <p>An agent&rsquo;s tool server declares its capabilities, and that declaration is hashed and kept. When the live manifest stops matching the approved baseline, the drift is an alert with a before and an after &mdash; not a diff someone has to go looking for. The supply chain into an agent is its tools, and tools are updated by other people.</p>
+        </div>
+        <div>
+          <h4>Spend authorised before the action, not reconciled after</h4>
+          <p>A paid action &mdash; a model call, a tool invocation, a payment &mdash; is checked against a per-session and per-agent limit before it executes, and the cost event is appended to the same evidence chain as the governance decision. A compliance export can then answer what the governing cost, which is a question auditors have started asking.</p>
+        </div>
+        <div>
+          <h4>Platform identity tokens, verified rather than trusted</h4>
+          <p>Where a cloud provider now issues stable, role-scoped identity tokens for agentic workloads, VARC verifies the token and binds the verified identity to the agent in its own registry. A verified binding lowers assessed risk; a malformed, expired or mismatched one raises it, by a stated amount rather than a judgement call.</p>
+        </div>
+        <div>
+          <h4>Policies authored elsewhere, enforced here</h4>
+          <p>Deterministic policy formats are arriving from the cloud vendors, and ops teams will author in them. VARC imports such a policy into its own model, exports its agent policies back out in the same shape, and evaluates either against a live decision context &mdash; a round trip, so the authoring tool and the enforcement point do not have to be the same product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad deep" id="modsec">
+  <div class="wrap act">
+    <div class="act-tag reveal">MODEL SECURITY<br>MODSEC</div>
+    <div style="width:100%">
+      <h2 class="reveal">The model is not a trusted party.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Governance frameworks treat the model as the thing being governed and the serving infrastructure as neutral ground. It is not neutral. The context handed to a model arrives from retrieval systems, tool outputs and other agents. The completion arrives over a provider&rsquo;s API, from whichever weights that provider routed the request to, at whatever version was live that minute. Between the prompt leaving and the answer returning there is a stretch nobody is scoring.</p>
+        <p class="reveal">Five controls cover that stretch, and they are deliberately separate from the behavioural scoring that governs the agent.</p>
+      </div>
+
+      <div class="adp reveal">
+        <div>
+          <h4>DIREX &middot; direct-injection gate</h4>
+          <p>External context segments &mdash; retrieved passages, tool output, another agent&rsquo;s handoff &mdash; are scored as untrusted input in their own right, separately from the instruction the agent was given. The injection that matters is rarely typed by a user.</p>
+        </div>
+        <div>
+          <h4>MIVID &middot; inference identity binding</h4>
+          <p>Each inference is bound to the caller&rsquo;s workload identity, a hash of the model endpoint, the model version and the session, at the moment of the call. Without that binding, &ldquo;which model answered this&rdquo; is answered later, from a log, by inference.</p>
+        </div>
+        <div>
+          <h4>OIT &middot; output token signing</h4>
+          <p>The prompt, the output, the inference identity and the timestamp are signed together. A completion repeated back to you in an incident review either verifies against that signature or it does not.</p>
+        </div>
+        <div>
+          <h4>SHADOW &middot; substitution fingerprinting</h4>
+          <p>Behavioural probes fingerprint what a model endpoint actually does, so a provider-side substitution &mdash; a quantised variant, a routed fallback, a silent version bump &mdash; surfaces as a change in behaviour rather than as an unexplained shift in results.</p>
+        </div>
+        <div>
+          <h4>MCTX &middot; multi-turn context drift</h4>
+          <p>Session entropy is tracked across turns. The slow walk away from the original task &mdash; the one no single turn would justify stopping &mdash; is measured as drift against where the session started.</p>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">MODSEC enters the composite verdict as its own domain at fifteen per cent, which required taking weight off the others. That was the point: a governance verdict that cannot be moved by model-layer evidence is a verdict about the agent only.</p>
+      </div>
+
+      <div class="cw reveal" id="cw">
+        <div class="kv">COMPOSIT &middot; DOMAIN WEIGHTING</div>
+        <div class="cw-bar" id="cwBar"></div>
+        <div class="cw-lg" id="cwLg"></div>
+      </div>
+
+      <div class="body" style="margin-top:30px">
+        <p class="reveal">Two conditions override the arithmetic. A direct-injection block, or context drift past threshold, escalates the composite regardless of how clean the other five domains are. A weighted average is the right instrument for a posture report and the wrong one for a decision that should have been stopped on a single finding.</p>
+      </div>
+    </div>
+  </div>
+</section>

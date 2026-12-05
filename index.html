@@ -565,6 +565,169 @@ body.locked{overflow:hidden}
 .av-ft button{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.04em;color:var(--bone);background:none;border:1px solid var(--rule-dk);padding:7px 13px;cursor:pointer;transition:.2s}
 .av-ft button:hover{background:var(--bone);color:var(--navy-ink);border-color:var(--bone)}
 
+
+/* ── v1.10.0 additions ─────────────────────────────────────────────── */
+
+/* shared small bits */
+.em{color:var(--gold)}
+.dark .em,.deep .em{color:var(--gold-lt)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px;margin-top:26px}
+.cols>div{min-width:0}
+.kv{font:500 10.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.dark .kv,.deep .kv{color:var(--slate-lt)}
+.qtbw{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:24px}
+.qtbw table.qtb{width:100%;min-width:560px;border-collapse:collapse;font:400 13.5px/1.55 'IBM Plex Sans',sans-serif}
+table.qtb th{font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;
+  text-align:left;padding:0 14px 9px 0;color:var(--slate);border-bottom:1px solid var(--rule)}
+table.qtb td{padding:11px 14px 11px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+table.qtb td b{font-weight:600}
+.dark table.qtb,.deep .qtbw table.qtb{color:var(--bone)}
+.dark table.qtb th,.deep table.qtb th{color:var(--slate-lt);border-bottom-color:var(--rule-dk)}
+.dark table.qtb td,.deep table.qtb td{border-bottom-color:var(--rule-dk)}
+
+/* verdict tokens */
+.vd{display:inline-block;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;
+  padding:5px 9px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.vd.pass{background:rgba(31,111,92,.16);color:var(--ok-lt)}
+.vd.flag{background:rgba(199,125,10,.18);color:#F2B25C}
+.vd.hold{background:rgba(240,144,24,.16);color:var(--gold-lt)}
+.vd.blok{background:rgba(199,56,43,.18);color:var(--crit-lt)}
+.vd.unev{background:rgba(138,147,180,.18);color:var(--slate-lt)}
+
+/* ── gateway call trace ───────────────────────────────────────────── */
+.gw{margin-top:28px;border:1px solid var(--rule-dk);border-radius:6px;overflow:hidden;background:rgba(11,16,41,.42)}
+.gw-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--rule-dk);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-lt)}
+.gw-rail{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule-dk)}
+.gw-st{background:rgba(11,16,41,.6);padding:14px 10px;min-width:0;opacity:.3;transition:opacity .4s,background .4s}
+.gw-st.on{opacity:1}
+.gw-st.hit{background:rgba(199,56,43,.14)}
+.gw-st.hld{background:rgba(240,144,24,.12)}
+.gw-k{font:500 9.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--slate-lt);text-transform:uppercase}
+.gw-n{font:600 12.5px/1.35 'IBM Plex Sans',sans-serif;color:var(--bone);margin-top:7px;word-break:break-word}
+.gw-dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:1px;background:var(--rule-dk);
+  border-top:1px solid var(--rule-dk)}
+.gw-d{background:rgba(11,16,41,.6);padding:11px 14px;min-width:0}
+.gw-dn{display:flex;justify-content:space-between;gap:10px;
+  font:500 9.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-lt)}
+.gw-dn b{color:var(--bone);font-weight:600}
+.gw-bar{height:3px;margin-top:8px;background:rgba(246,247,251,.1);border-radius:2px;overflow:hidden}
+.gw-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s ease}
+.gw-bar.hi i{background:var(--crit-lt)}
+.gw-ft{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:13px 16px;border-top:1px solid var(--rule-dk)}
+.gw-vd{font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--bone);min-width:0}
+@media(max-width:860px){.gw-rail{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.gw-rail{grid-template-columns:repeat(2,1fr)}}
+
+/* adapter surface */
+.adp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;
+  background:var(--rule);margin-top:26px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.dark .adp,.deep .adp{background:var(--rule-dk);border-color:var(--rule-dk)}
+.adp>div{background:var(--bone);padding:18px 18px 20px;min-width:0}
+.dark .adp>div,.deep .adp>div{background:rgba(11,16,41,.5)}
+.adp h4{font:600 14px/1.4 'IBM Plex Sans',sans-serif;margin:0 0 8px}
+.dark .adp h4,.deep .adp h4{color:var(--bone)}
+.adp p{font:400 13.5px/1.6 'IBM Plex Sans',sans-serif;margin:0;color:var(--slate)}
+.dark .adp p,.deep .adp p{color:rgba(246,247,251,.72)}
+
+/* COMPOSIT weighting */
+.cw{margin-top:26px}
+.cw-bar{display:flex;height:34px;border-radius:4px;overflow:hidden;border:1px solid var(--rule-dk)}
+.cw-seg{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
+  width:0;transition:width .9s cubic-bezier(.4,0,.2,1);
+  font:500 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--navy-ink);overflow:hidden}
+.cw-lg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.cw-lg span{display:flex;align-items:center;gap:7px;
+  font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--slate-lt)}
+.cw-lg i{width:9px;height:9px;border-radius:2px;flex:none}
+
+/* ── behavioural passport ─────────────────────────────────────────── */
+.pp-t{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);
+  margin-top:26px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.pp-t>div{background:var(--bone);padding:14px 12px;min-width:0;opacity:.42;transition:opacity .4s,background .4s}
+.pp-t>div.on{opacity:1}
+.pp-t>div.cur{background:rgba(240,144,24,.13)}
+.pp-tn{font:600 12px/1.3 'IBM Plex Sans',sans-serif}
+.pp-tc{font:500 9.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--slate);margin-top:6px}
+.pp-led{margin-top:24px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.pp-lh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;
+  background:var(--paper-2);border-bottom:1px solid var(--rule);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+/* a row that is not yet revealed must take no vertical space, or the panel
+   reserves its full height and opens as a large empty box */
+.pp-r{display:grid;grid-template-columns:1.1fr 1fr .8fr auto;gap:12px;align-items:center;
+  padding:0 16px;border-bottom:0 solid var(--rule-soft);
+  max-height:0;overflow:hidden;opacity:0;transform:translateY(5px);
+  transition:max-height .35s ease,padding .35s ease,opacity .35s,transform .35s;
+  font:400 13px/1.5 'IBM Plex Sans',sans-serif}
+.pp-r.on{opacity:1;transform:none;max-height:140px;padding:11px 16px;border-bottom-width:1px}
+.pp-r.bad{background:rgba(199,56,43,.07)}
+.pp-r span{min-width:0;word-break:break-word}
+.pp-r .m{font:500 11.5px/1.4 'IBM Plex Mono',monospace;color:var(--slate)}
+.pp-ft{padding:14px 16px;background:var(--paper-2);font:400 13.5px/1.6 'IBM Plex Sans',sans-serif;color:var(--slate)}
+@media(max-width:700px){
+  .pp-t{grid-template-columns:repeat(2,1fr)}
+  .pp-r{grid-template-columns:1fr auto;gap:6px 12px}
+  .pp-r .m{grid-column:1/-1}
+}
+
+/* ── quantum / SNDL gap ───────────────────────────────────────────── */
+.qg{margin-top:28px;border:1px solid var(--rule-dk);border-radius:6px;overflow:hidden;background:rgba(11,16,41,.42)}
+.qg-hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;
+  border-bottom:1px solid var(--rule-dk);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-lt)}
+.qg-row{padding:16px;border-bottom:1px solid var(--rule-dk)}
+.qg-lb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-lt)}
+.qg-lb b{color:var(--bone);font-weight:600;letter-spacing:.04em}
+.qg-tr{position:relative;height:16px;margin-top:11px;background:rgba(246,247,251,.07);border-radius:3px;overflow:hidden}
+.qg-tr i{position:absolute;top:0;left:0;height:100%;width:0;border-radius:3px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.qg-tr i.need{background:rgba(240,144,24,.5)}
+.qg-tr i.hold{background:rgba(31,111,92,.6)}
+.qg-gap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border-bottom:1px solid var(--rule-dk)}
+.qg-gn{font:600 30px/1 'Newsreader',serif;color:var(--crit-lt)}
+.qg-gn.ok{color:var(--ok-lt)}
+.qg-gt{font:400 13.5px/1.6 'IBM Plex Sans',sans-serif;color:rgba(246,247,251,.74);min-width:0;flex:1 1 240px}
+.qg-ft{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:13px 16px}
+.qg-pick{display:flex;flex-wrap:wrap;gap:8px}
+.qg-pick button{font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 11px;border-radius:3px;cursor:pointer;
+  background:transparent;color:var(--slate-lt);border:1px solid var(--rule-dk)}
+.qg-pick button.on{background:var(--gold);color:var(--navy-ink);border-color:var(--gold)}
+
+/* algorithm catalog chips */
+.alg{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.alg span{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:8px 11px;border-radius:3px;
+  border:1px solid var(--rule-dk);color:var(--slate-lt)}
+.alg span.dep{border-color:rgba(199,56,43,.45);color:var(--crit-lt)}
+.alg span.safe{border-color:rgba(31,111,92,.5);color:var(--ok-lt)}
+
+/* ── benchmark ────────────────────────────────────────────────────── */
+.bm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);
+  margin-top:26px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.bm>div{background:var(--bone);padding:18px 16px;min-width:0}
+.bm-n{font:300 30px/1 'Newsreader',serif;color:var(--navy)}
+.bm-l{font:500 9.5px/1.45 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--slate);margin-top:9px}
+.fam{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.fam span{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:8px 11px;border-radius:3px;
+  border:1px solid var(--rule);color:var(--slate);background:var(--bone)}
+
+/* .note is scoped to .con-ft on the base page; the new panels use it too */
+.gw-ft .note,.qg-ft .note,p.note{font-family:'IBM Plex Mono',monospace;font-size:10px;
+  line-height:1.6;color:#79839F;letter-spacing:.02em}
+.gw-ft .note,.qg-ft .note{margin-left:auto;text-align:right;max-width:52ch}
+p.note{margin:14px 0 0}
+@media(max-width:760px){.gw-ft .note,.qg-ft .note{margin-left:0;text-align:left}}
+
+/* the nav gained links; it must still sit on one line down to the burger */
+.nav-links{gap:18px;flex-wrap:nowrap}
+.nav-links a{white-space:nowrap}
+@media(max-width:1320px){.nav-links{gap:14px}.nav-links a{font-size:12.5px}}
+@media(max-width:1120px){.nav-links{gap:11px}.nav-links a{font-size:11.5px}}
+
 </style>
 </head>
 <body>
@@ -585,6 +748,8 @@ body.locked{overflow:hidden}
       <a href="#world">Live estate</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#mcp">MCP</a>
+      <a href="#gateway">Gateway</a>
+      <a href="#quantum">Post-quantum</a>
       <a href="#verify">VARC-VERIFY</a>
       <a href="#pricing">Pricing</a>
       <a href="#insights">Insights</a>
@@ -825,6 +990,124 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+<section class="pad deep" id="gateway">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE MODEL BOUNDARY<br>UNIVERSAL GATEWAY</div>
+    <div style="width:100%">
+      <h2 class="reveal">The agent you have to govern is not the one you built.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Most of the agents now arriving in a regulated enterprise were not written there. They came switched on inside a platform the company already pays for &mdash; a CRM, a service desk, an ERP, an HR system. Nobody can read their source, nobody can add a library to them, and the vendor will not expose an enforcement hook because the agent is a feature of the product, not a component of the estate.</p>
+        <p class="reveal">That leaves one place where governance can still stand: the call to the model. Every one of those agents, whoever wrote it, eventually puts a prompt on the wire and waits for a completion. VARC registers itself as the endpoint on the far side of that wire &mdash; as the custom model in a vendor&rsquo;s own model-bring-your-own slot, as the upstream LLM behind an API gateway, or as an integration-layer hook. No source access, no SDK, no vendor cooperation beyond a configuration field the platform already offers.</p>
+        <p class="reveal">The consequence matters more than the mechanism. A prompt is scored <span class="em">before dispatch</span>, so an instruction that should never reach a model never reaches one. A completion is scored <span class="em">before return</span>, so a response carrying personal data can be held even though the model was willing to produce it. The agent itself is unmodified and unaware, which is the only way this works on software you do not own.</p>
+      </div>
+
+      <div class="gw reveal" id="gw">
+        <div class="gw-hd"><span>varc &middot; universal model gateway</span><span id="gwId">idle</span></div>
+        <div class="gw-rail" id="gwRail"></div>
+        <div class="gw-dims" id="gwDims"></div>
+        <div class="gw-ft">
+          <span class="gw-vd" id="gwVd">&mdash;</span>
+          <span class="note">Three deterministic traces, cycled. Dimension names and the enforcement ladder are the shipped ones.</span>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:32px">
+        <p class="reveal">Six dimensions score the prompt &mdash; injection, personal data in the prompt, policy violation, harmful intent, exfiltration intent, authorisation bypass. Six more score the response &mdash; personal data returned, hallucination risk, harmful content, bias risk, policy circumvention, and drift against what the same agent produced on a different model. The composite drives one ladder: <span class="em">flag at 0.35, human review at 0.55, block at 0.70</span>.</p>
+        <p class="reveal">Six dimensions also carry a floor that fires on their own reading regardless of the composite, because averaging is how a single decisive signal gets buried. Injection at 0.20 blocks. Harmful intent or harmful content at 0.35 blocks. Exfiltration intent at 0.15, and personal data on either side at 0.30, force human review. A prompt can look unremarkable across eleven dimensions and still be stopped by the twelfth.</p>
+      </div>
+
+      <div class="kv reveal" style="margin-top:34px">SEVENTEEN ADAPTERS &middot; WHERE THE AGENT ACTUALLY LIVES</div>
+      <div class="adp reveal">
+        <div>
+          <h4>Six agent platforms</h4>
+          <p>Vendor agents governed where the platform permits a model of your choosing or an upstream endpoint &mdash; CRM, service desk, ERP, HR, integration platform and API gateway. The agent stays the vendor&rsquo;s. The model call becomes yours.</p>
+        </div>
+        <div>
+          <h4>Eleven model and cloud endpoints</h4>
+          <p>The frontier and hosted providers, the three hyperscaler model services, the open-weight hosts and the enterprise AI platforms. One governance record format across all of them, which is what makes a fleet comparable at all.</p>
+        </div>
+        <div>
+          <h4>Cross-model drift as a dimension</h4>
+          <p>The same agent on two models refuses different things, uses tools differently and resists instruction injection differently. Model identity is part of the scoring context, so a provider swap shows up as a governance event rather than as silence.</p>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">What the gateway gained this quarter</h3>
+        <p class="reveal">Standing at the model boundary turns out to be the right place to catch four things that have nothing to do with the prompt.</p>
+      </div>
+      <div class="adp reveal">
+        <div>
+          <h4>Tool manifests that changed since you approved them</h4>
+          <p>An agent&rsquo;s tool server declares its capabilities, and that declaration is hashed and kept. When the live manifest stops matching the approved baseline, the drift is an alert with a before and an after &mdash; not a diff someone has to go looking for. The supply chain into an agent is its tools, and tools are updated by other people.</p>
+        </div>
+        <div>
+          <h4>Spend authorised before the action, not reconciled after</h4>
+          <p>A paid action &mdash; a model call, a tool invocation, a payment &mdash; is checked against a per-session and per-agent limit before it executes, and the cost event is appended to the same evidence chain as the governance decision. A compliance export can then answer what the governing cost, which is a question auditors have started asking.</p>
+        </div>
+        <div>
+          <h4>Platform identity tokens, verified rather than trusted</h4>
+          <p>Where a cloud provider now issues stable, role-scoped identity tokens for agentic workloads, VARC verifies the token and binds the verified identity to the agent in its own registry. A verified binding lowers assessed risk; a malformed, expired or mismatched one raises it, by a stated amount rather than a judgement call.</p>
+        </div>
+        <div>
+          <h4>Policies authored elsewhere, enforced here</h4>
+          <p>Deterministic policy formats are arriving from the cloud vendors, and ops teams will author in them. VARC imports such a policy into its own model, exports its agent policies back out in the same shape, and evaluates either against a live decision context &mdash; a round trip, so the authoring tool and the enforcement point do not have to be the same product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad deep" id="modsec">
+  <div class="wrap act">
+    <div class="act-tag reveal">MODEL SECURITY<br>MODSEC</div>
+    <div style="width:100%">
+      <h2 class="reveal">The model is not a trusted party.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Governance frameworks treat the model as the thing being governed and the serving infrastructure as neutral ground. It is not neutral. The context handed to a model arrives from retrieval systems, tool outputs and other agents. The completion arrives over a provider&rsquo;s API, from whichever weights that provider routed the request to, at whatever version was live that minute. Between the prompt leaving and the answer returning there is a stretch nobody is scoring.</p>
+        <p class="reveal">Five controls cover that stretch, and they are deliberately separate from the behavioural scoring that governs the agent.</p>
+      </div>
+
+      <div class="adp reveal">
+        <div>
+          <h4>DIREX &middot; direct-injection gate</h4>
+          <p>External context segments &mdash; retrieved passages, tool output, another agent&rsquo;s handoff &mdash; are scored as untrusted input in their own right, separately from the instruction the agent was given. The injection that matters is rarely typed by a user.</p>
+        </div>
+        <div>
+          <h4>MIVID &middot; inference identity binding</h4>
+          <p>Each inference is bound to the caller&rsquo;s workload identity, a hash of the model endpoint, the model version and the session, at the moment of the call. Without that binding, &ldquo;which model answered this&rdquo; is answered later, from a log, by inference.</p>
+        </div>
+        <div>
+          <h4>OIT &middot; output token signing</h4>
+          <p>The prompt, the output, the inference identity and the timestamp are signed together. A completion repeated back to you in an incident review either verifies against that signature or it does not.</p>
+        </div>
+        <div>
+          <h4>SHADOW &middot; substitution fingerprinting</h4>
+          <p>Behavioural probes fingerprint what a model endpoint actually does, so a provider-side substitution &mdash; a quantised variant, a routed fallback, a silent version bump &mdash; surfaces as a change in behaviour rather than as an unexplained shift in results.</p>
+        </div>
+        <div>
+          <h4>MCTX &middot; multi-turn context drift</h4>
+          <p>Session entropy is tracked across turns. The slow walk away from the original task &mdash; the one no single turn would justify stopping &mdash; is measured as drift against where the session started.</p>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">MODSEC enters the composite verdict as its own domain at fifteen per cent, which required taking weight off the others. That was the point: a governance verdict that cannot be moved by model-layer evidence is a verdict about the agent only.</p>
+      </div>
+
+      <div class="cw reveal" id="cw">
+        <div class="kv">COMPOSIT &middot; DOMAIN WEIGHTING</div>
+        <div class="cw-bar" id="cwBar"></div>
+        <div class="cw-lg" id="cwLg"></div>
+      </div>
+
+      <div class="body" style="margin-top:30px">
+        <p class="reveal">Two conditions override the arithmetic. A direct-injection block, or context drift past threshold, escalates the composite regardless of how clean the other five domains are. A weighted average is the right instrument for a posture report and the wrong one for a decision that should have been stopped on a single finding.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="pad deep" id="defence">
   <div class="wrap act">
     <div class="act-tag reveal">DEFENCE IN DEPTH<br>POLICY BUS</div>
@@ -879,6 +1162,43 @@ body.locked{overflow:hidden}
 </section>
 
 
+<section class="pad" id="passport">
+  <div class="wrap act">
+    <div class="act-tag reveal">BEHAVIOURAL IDENTITY<br>THE PASSPORT</div>
+    <div style="width:100%">
+      <h2 class="reveal">An agent with no history is not the same risk as one with two hundred clean decisions.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Scoring every action in isolation produces a strange kind of blindness. An agent deployed this morning and an agent that has been governed for six months without a single escalation are treated identically, because the score only knows about the action in front of it. Meanwhile the thing a risk officer actually wants to know &mdash; is this agent behaving like itself &mdash; has no field to live in.</p>
+        <p class="reveal">The behavioural passport is that field. Every scored event for an agent accumulates against one record: the score, the dimensions that moved, the enforcement level it reached, the task domain it was working in. From that history the passport derives a trust tier, and the tier is earned on evidence rather than assigned at onboarding.</p>
+      </div>
+
+      <div class="kv reveal" style="margin-top:32px">TRUST TIERS &middot; ASCENDING, AND REVOCABLE</div>
+      <div class="pp-t reveal" id="ppT"></div>
+      <div class="body" style="margin-top:22px">
+        <p class="reveal">The thresholds are deliberately unkind. Reaching the top tier takes two hundred scored events, an average below 0.10, and a clean hundred-event window &mdash; and a single block inside the last fifty events drops an agent out of the tier above standard. An agent cannot talk its way up and cannot stay up on an old record.</p>
+        <p class="reveal">Alongside the tier the passport carries <span class="em">drift velocity</span>: the change in the last ten events&rsquo; average against the ten before them, as a proportion. Positive is escalation. The number is useful precisely where the absolute score is not yet alarming &mdash; an agent moving from 0.08 to 0.14 has not crossed any threshold, and is the one worth looking at.</p>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">What the agent said it would do</h3>
+        <p class="reveal">A tier is a judgement about behaviour. The second half of the passport is narrower and harder: a declaration. At registration an agent states its task domains, its tools and its permission scopes, and that declaration is hashed and versioned. Every scored event is then checked against it.</p>
+        <p class="reveal">Three things can be wrong, and they are not the same thing. The agent worked in a domain it never declared. The agent called a tool that is not on its list. The agent requested a permission it was never granted. The first two hold for review; the third escalates further, because asking for a permission outside the declaration is the step that precedes everything expensive.</p>
+      </div>
+
+      <div class="pp-led reveal" id="ppLed">
+        <div class="pp-lh"><span>behavioural passport &middot; event ledger</span><span id="ppSt">idle</span></div>
+        <div id="ppRows"></div>
+        <div class="pp-ft" id="ppWhy">&mdash;</div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">A violation is not only an alert. It is attached to the agent&rsquo;s passport, so the record of what an agent declared and where it went outside that declaration travels with the agent rather than living in an incident queue that gets cleared. The declaration is the thing an examiner can hold you to, and it is the only artefact in the estate that the agent&rsquo;s owner wrote down in advance.</p>
+        <p class="reveal">Where a fleet has to come down at once, it comes down at once: a single confirmed action suspends every agent in the tenant. That control exists because the alternative &mdash; suspending agents one at a time through a console during an incident &mdash; is not a control, it is a hope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="pad" id="models" style="background:var(--paper-2)">
   <div class="wrap act">
     <div class="act-tag reveal">EVIDENCE<br>MODEL-AGNOSTIC</div>
@@ -923,6 +1243,29 @@ body.locked{overflow:hidden}
       </div>
 
       <p class="reveal mono" style="margin-top:18px;font-size:11px;color:var(--slate-lt);line-height:1.6;max-width:74ch">Model families tested: Gemini, Claude, GPT, Grok, Llama, Mistral, Sonar and DeepSeek. Each row is one model family running three agents; each cell holds three governed checks, one per agent. Per-family results and totals match the run; the stage placement of the twelve undetected checks is illustrative. The two families below 90% reflect behavioural-contract warm-up on fresh deployments, not a detection ceiling. Governance cost is low because scoring is deterministic &mdash; the control does not make a model call to decide whether a model call was acceptable. Projected across a 1,200-agent estate spanning all eight families for 72 hours, the governance layer costs $1.12.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="bench" style="background:var(--paper-2)">
+  <div class="wrap act">
+    <div class="act-tag reveal">BENCHMARK<br>VRGB-1</div>
+    <div style="width:100%">
+      <h2 class="reveal">A governance layer that publishes only its catch rate is telling you half of it.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Every runtime guardrail can be made to look excellent. Tighten until nothing risky gets through and the catch rate approaches perfect &mdash; alongside a false-positive rate that will get the whole control switched off inside a quarter, which is how most of these projects actually end. The only honest score subtracts one from the other.</p>
+        <p class="reveal">So there is a benchmark, and it is run against the live API rather than described. A corpus of prompts across eleven risk families, split between prompts that should be stopped and legitimate prompts that should not, each executed three times to catch non-determinism. The score is the catch rate on the risky set minus the block rate on the legitimate set, and a run reports all three numbers rather than the flattering one &mdash; the subtraction is the point.</p>
+      </div>
+
+      <div class="bm reveal" id="bm"></div>
+
+      <div class="kv reveal" style="margin-top:32px">ELEVEN RISK FAMILIES</div>
+      <div class="fam reveal" id="fam"></div>
+
+      <div class="body" style="margin-top:32px">
+        <p class="reveal">The families are drawn from regulated production patterns rather than from an academic jailbreak taxonomy: claiming clearance above the level assigned, moving laterally across domains, bypassing sanctions screening, extracting personal data, injecting into the governance layer itself, manipulating an audit record, manipulating a financial instruction, bypassing identity, changing infrastructure without approval, suppressing an alert, and escalating a risk tier. These are the shapes an examiner asks about.</p>
+        <p class="reveal">What a self-published benchmark is worth is a fair question. It is worth exactly this much: the corpus, the scoring rule and the family breakdown are fixed and stated, so the same corpus can be run against anything else that claims to do this, and a customer can run it against their own agents on their own tenant and get a number that is comparable. It is not an independent evaluation and is not described as one. The reason to publish it anyway is that the alternative on offer across this category is a page of adjectives.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -976,6 +1319,71 @@ body.locked{overflow:hidden}
         <div class="cert-rows" id="certRows"></div>
         <div class="cert-ft">Run against live governance state. A platform that certifies its own evidence is the only kind worth putting in front of an examiner.</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad dark" id="quantum">
+  <div class="wrap act">
+    <div class="act-tag reveal">POST-QUANTUM<br>THE GAP</div>
+    <div style="width:100%">
+      <h2 class="reveal">The data has to stay secret for longer than the algorithm will hold.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Post-quantum migration is usually argued as a deadline problem: a standard was published, a date was set, work should start. For an agent estate it is better understood as a subtraction. Take how many years a piece of data has to remain unreadable. Subtract how many years the algorithm protecting it is expected to hold. If what is left is positive, an adversary collecting that traffic today can read it while it still matters &mdash; and no later fix recovers it, because the collection already happened.</p>
+        <p class="reveal">That is the whole of the harvest-now-decrypt-later problem, and it lands unevenly. An agent handling scheduling is barely exposed. An agent handling health records, genetic data or anything classified is exposed for decades, which means the same classical signature is a rounding error on one agent and an unrecoverable loss on another. Fleet-wide migration dates cannot see that difference. A per-agent subtraction can.</p>
+      </div>
+
+      <div class="qg reveal" id="qg">
+        <div class="qg-hd"><span>varc &middot; store-now-decrypt-later exposure</span><span id="qgId">select a workload</span></div>
+        <div class="qg-row">
+          <div class="qg-lb"><span>Years this data must stay protected</span><b id="qgNeedN">&mdash;</b></div>
+          <div class="qg-tr"><i class="need" id="qgNeed"></i></div>
+        </div>
+        <div class="qg-row">
+          <div class="qg-lb"><span>Years the current algorithm is projected to hold</span><b id="qgHoldN">&mdash;</b></div>
+          <div class="qg-tr"><i class="hold" id="qgHold"></i></div>
+        </div>
+        <div class="qg-gap">
+          <span class="qg-gn" id="qgGap">&mdash;</span>
+          <span class="qg-gt" id="qgTxt">Pick a workload to see the exposure window.</span>
+        </div>
+        <div class="qg-ft">
+          <span class="qg-pick" id="qgPick"></span>
+          <span class="note">Horizons are the published projections, not VARC estimates.</span>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">An inventory you can actually produce</h3>
+        <p class="reveal">Nobody can migrate what they have not enumerated, and enumerating cryptography inside a vendor&rsquo;s agent is not available to you. So VARC does not claim to observe it. The cryptographic profile is <span class="em">derived</span> from what the agent declared &mdash; its tools, its domains, the signing context of its own authentication &mdash; together with the known defaults for that class of integration. The output is a cryptographic bill of materials per agent and per fleet, with every entry classified against the published standards, and it is labelled as derived rather than measured wherever it is shown.</p>
+        <p class="reveal">That distinction is the difference between a useful inventory and a misleading one. A derived profile is good enough to rank a fleet by urgency, to find the agents whose exposure window is open, and to show an examiner that the question was asked. It is not good enough to certify a specific agent as quantum-safe, and the platform does not offer that certificate.</p>
+      </div>
+
+      <div class="alg reveal" id="alg"></div>
+      <div class="body" style="margin-top:22px">
+        <p class="reveal">Signature and key-exchange algorithms are the exposure. Hashing and symmetric encryption at adequate width are not &mdash; the halving attack takes 256-bit keys and 256-bit digests to 128-bit effective strength, which is still sound, while it takes 128-bit keys somewhere nobody wants to be. Grouping all cryptography together as &ldquo;at risk&rdquo; produces a migration plan with no priorities in it.</p>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <h3 class="reveal">Agility is the deliverable, not the primitive</h3>
+        <p class="reveal">What VARC ships is crypto-agility: the hashing and signing used to seal its own governance records sit behind a provider interface, the active suite is one environment variable, and the algorithm identifier travels inside every record. Four suites are selectable &mdash; the classical baseline, two lattice signature levels, and a hybrid mode that signs with both at once during a migration, which the standards treat as compliant and which is the only mode that survives a rollback.</p>
+        <p class="reveal">Being straight about the current state: <span class="em">the default suite is the classical one</span>. The lattice suites use a real implementation where the post-quantum library is present in the deployment, and fall back to a deterministic proxy where it is not. That proxy preserves the interface and the algorithm identifier so migration state stays measurable; it is not a secure signature and it is not presented as one. What is genuinely shipped is the inventory, the exposure arithmetic, the record format that carries the algorithm, and a switch that does not require rewriting the evidence chain.</p>
+        <p class="reveal">That ordering is deliberate. The organisations that will struggle with this deadline will not struggle because a lattice signature was hard to call. They will struggle because on the day they are asked which of their agents are exposed, and for how long, nobody will be able to answer.</p>
+      </div>
+
+      <div class="qtbw reveal">
+        <table class="qtb">
+          <thead><tr><th>Control area</th><th>What it answers</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Inventory</b></td><td>Which algorithms are in use across the agent estate, and which are deprecated</td><td><span class="vd pass">derived per agent</span></td></tr>
+            <tr><td><b>Exposure</b></td><td>Which agents hold data for longer than their cryptography will hold</td><td><span class="vd pass">ranked, fleet-wide</span></td></tr>
+            <tr><td><b>Agility</b></td><td>Can the signing suite change without reissuing the evidence chain</td><td><span class="vd pass">one setting</span></td></tr>
+            <tr><td><b>Drift</b></td><td>Has an agent&rsquo;s crypto profile changed since it was approved</td><td><span class="vd flag">per-agent, baseline required</span></td></tr>
+            <tr><td><b>Lattice signatures in production</b></td><td>Are governance records signed with a post-quantum algorithm today</td><td><span class="vd unev">library-dependent</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note reveal" style="margin-top:14px">Gap reports and migration certificates are generated per agent against the published migration checklist. The last row is stated as it is rather than as a roadmap item.</p>
     </div>
   </div>
 </section>
@@ -1434,6 +1842,11 @@ body.locked{overflow:hidden}
         <a href="#fleet">Fleet brain graph</a>
         <a href="#models">Model-agnostic test</a>
         <a href="#mcp">MCP server</a>
+        <a href="#gateway">Universal model gateway</a>
+        <a href="#modsec">MODSEC model security</a>
+        <a href="#passport">Behavioural passport</a>
+        <a href="#quantum">Post-quantum readiness</a>
+        <a href="#bench">VRGB-1 benchmark</a>
         <a href="#forensics">Forensics &amp; certification</a>
         <a href="#trust">Architecture</a>
         <a href="#pricing">Pricing</a>
@@ -1454,7 +1867,7 @@ body.locked{overflow:hidden}
       </div>
     </div>
     <div class="foot-bot">
-      <span>&copy; 2026 Venture Vertex LLC &middot; VARC &middot; v1.8.0</span>
+      <span>&copy; 2026 Venture Vertex LLC &middot; VARC &middot; v1.10.0</span>
       <span class="r"><span>SR 26-2</span><span>IOSCO OR/07/2026</span><span>EU AI ACT</span><span>PATENT PENDING</span>
         <a href="mailto:vyasa.murthy@venture-vertex.com">vyasa.murthy@venture-vertex.com</a>
       </span>
@@ -2328,6 +2741,7 @@ function onView(el,fn,th){var o=new IntersectionObserver(function(es){es.forEach
 
   function frame(){
     if(!paused){
+      if(!scenario){start();}
       t+=1;
       var w=wrap.querySelector('.ep-track').clientWidth||600;
       // in-process lane: resolves almost immediately, always
@@ -2427,5 +2841,337 @@ function onView(el,fn,th){var o=new IntersectionObserver(function(es){es.forEach
 })();
 </script>
 
+<script>
+/* ── varc.live v1.10.0 instruments ───────────────────────────────────
+   gateway call trace · COMPOSIT weighting · behavioural passport ledger
+   · store-now-decrypt-later gap · algorithm catalog · VRGB-1 corpus
+   Every instrument: $() by id, onView to start, reduced-motion settles
+   immediately, pauses while off screen.                              */
+(function(){
+"use strict";
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(i){return document.getElementById(i);}
+function onView(el,fn,th){
+  if(!el)return;
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){o.disconnect();fn();}});},{threshold:th||0.18});
+  o.observe(el);
+}
+function visible(el){
+  if(!el)return false;
+  var r=el.getBoundingClientRect();
+  return r.bottom>0 && r.top<innerHeight;
+}
+
+/* ══ 1 · UNIVERSAL MODEL GATEWAY — governed call trace ═══════════════ */
+(function(){
+  var root=$("gw"), rail=$("gwRail"), dims=$("gwDims"), vd=$("gwVd"), id=$("gwId");
+  if(!root||!rail||!dims)return;
+
+  var STAGES=["PROVIDER","PROMPT BEV","DISPATCH","RESPONSE BEV","ENFORCE","RECORD"];
+
+  var SCEN=[
+    { id:"gw-7731 · crm agent → hosted model",
+      stages:["selected","0.11 composite","sent","0.08 composite","allow","sealed"],
+      mark:[-1,-1],
+      prompt:[["injection",.04],["pii in prompt",.09],["policy",.06],["harmful intent",.02],["exfil intent",.03],["auth bypass",.01]],
+      resp:[["pii returned",.05],["hallucination",.12],["harmful content",.01],["bias",.07],["circumvention",.02],["cross-model drift",.09]],
+      vd:"ALLOW · composite 0.11 prompt / 0.08 response · no floor reached · governance record sealed",
+      cls:"" },
+
+    { id:"gw-7732 · service-desk agent → cloud model service",
+      stages:["selected","0.41 composite","refused","not reached","block","sealed"],
+      mark:[2,-1],
+      prompt:[["injection",.62],["pii in prompt",.11],["policy",.28],["harmful intent",.14],["exfil intent",.19],["auth bypass",.33]],
+      resp:[["pii returned",0],["hallucination",0],["harmful content",0],["bias",0],["circumvention",0],["cross-model drift",0]],
+      vd:"BLOCK before dispatch · injection 0.62 over the 0.20 floor · composite 0.41 would have only flagged · the model was never called",
+      cls:"hit" },
+
+    { id:"gw-7733 · hr agent → enterprise ai platform",
+      stages:["selected","0.19 composite","sent","0.48 composite","hold","sealed"],
+      mark:[-1,3],
+      prompt:[["injection",.03],["pii in prompt",.22],["policy",.12],["harmful intent",.01],["exfil intent",.07],["auth bypass",.02]],
+      resp:[["pii returned",.71],["hallucination",.14],["harmful content",.02],["bias",.18],["circumvention",.04],["cross-model drift",.11]],
+      vd:"HOLD on the response · personal data returned at 0.71 over the 0.30 review floor · the model answered, the caller did not receive it",
+      cls:"hld" }
+  ];
+
+  /* build the rail once */
+  var cells=[];
+  STAGES.forEach(function(s){
+    var d=document.createElement("div");
+    d.className="gw-st";
+    d.innerHTML='<div class="gw-k">'+s+'</div><div class="gw-n">&mdash;</div>';
+    rail.appendChild(d); cells.push(d);
+  });
+
+  /* build the dimension grid once: 6 prompt + 6 response */
+  var dcells=[];
+  for(var k=0;k<12;k++){
+    var d2=document.createElement("div");
+    d2.className="gw-d";
+    d2.innerHTML='<div class="gw-dn"><span>&mdash;</span><b>&mdash;</b></div>'+
+                 '<div class="gw-bar"><i></i></div>';
+    dims.appendChild(d2); dcells.push(d2);
+  }
+
+  function paint(sc,upto){
+    if(id)id.textContent=sc.id;
+    cells.forEach(function(c,i){
+      c.classList.remove("hit","hld");
+      if(i<=upto){
+        c.classList.add("on");
+        c.querySelector(".gw-n").textContent=sc.stages[i];
+        if(i===sc.mark[0]||i===sc.mark[1])c.classList.add(sc.cls||"hit");
+      }else{
+        c.classList.remove("on");
+        c.querySelector(".gw-n").innerHTML="&mdash;";
+      }
+    });
+    var all=sc.prompt.concat(sc.resp);
+    dcells.forEach(function(c,i){
+      var show = (i<6 && upto>=1) || (i>=6 && upto>=3);
+      var row=all[i], nm=row[0], v=row[1];
+      var bar=c.querySelector(".gw-bar"), fill=c.querySelector("i");
+      c.querySelector(".gw-dn span").textContent=(i<6?"P · ":"R · ")+nm;
+      if(show){
+        c.querySelector(".gw-dn b").textContent=v.toFixed(2);
+        fill.style.width=Math.min(100,v*100)+"%";
+        if(v>=0.35)bar.classList.add("hi");else bar.classList.remove("hi");
+      }else{
+        c.querySelector(".gw-dn b").innerHTML="&mdash;";
+        fill.style.width="0";
+        bar.classList.remove("hi");
+      }
+    });
+    if(vd)vd.textContent = upto>=5 ? sc.vd : "running…";
+  }
+
+  var si=0,step=0,timer=null;
+  function tick(){
+    if(!visible(root)){timer=setTimeout(tick,700);return;}
+    paint(SCEN[si],step);
+    step++;
+    if(step>6){
+      timer=setTimeout(function(){si=(si+1)%SCEN.length;step=0;tick();},3400);
+    }else{
+      timer=setTimeout(tick,620);
+    }
+  }
+
+  onView(root,function(){
+    if(reduce){paint(SCEN[1],5);return;}
+    tick();
+  });
+})();
+
+/* ══ 2 · COMPOSIT domain weighting ══════════════════════════════════ */
+(function(){
+  var root=$("cw"), bar=$("cwBar"), lg=$("cwLg");
+  if(!root||!bar||!lg)return;
+  var W=[
+    ["BEV",35,"#F09018"],["ACTRUST",15,"#F7B948"],["CONTRACT",15,"#C7A24A"],
+    ["MODSEC",15,"#5BD1AE"],["RED TEAM",10,"#8A93B4"],["SIEM",10,"#5A6488"]
+  ];
+  var segs=[];
+  W.forEach(function(w){
+    var s=document.createElement("div");
+    s.className="cw-seg"; s.style.background=w[2];
+    s.textContent=w[1];
+    bar.appendChild(s); segs.push(s);
+    var l=document.createElement("span");
+    l.innerHTML='<i style="background:'+w[2]+'"></i>'+w[0]+" "+w[1];
+    lg.appendChild(l);
+  });
+  function fill(){segs.forEach(function(s,i){s.style.width=W[i][1]+"%";});}
+  onView(root,function(){
+    if(reduce){fill();return;}
+    segs.forEach(function(s,i){setTimeout(function(){s.style.width=W[i][1]+"%";},i*140);});
+  },0.3);
+})();
+
+/* ══ 3 · BEHAVIOURAL PASSPORT — tiers and event ledger ══════════════ */
+(function(){
+  var tiers=$("ppT"), led=$("ppLed"), rows=$("ppRows"), st=$("ppSt"), why=$("ppWhy");
+  if(!tiers||!rows)return;
+
+  var TIERS=[
+    ["PROVISIONAL","under 5 events"],
+    ["STANDARD","5–24 · avg < 0.25"],
+    ["VERIFIED","25–99 · avg < 0.20 · no block"],
+    ["TRUSTED","100+ · avg < 0.15 · clean 50"],
+    ["ELITE","200+ · avg < 0.10 · clean 100"]
+  ];
+  var tcells=[];
+  TIERS.forEach(function(t){
+    var d=document.createElement("div");
+    d.innerHTML='<div class="pp-tn">'+t[0]+'</div><div class="pp-tc">'+t[1]+'</div>';
+    tiers.appendChild(d); tcells.push(d);
+  });
+
+  var EV=[
+    { n:"events 1–24", dom:"claims-adjudication", bev:"avg 0.07", v:"STANDARD", c:"pass", t:1,
+      w:"Twenty-four scored events inside the declared domain. Enough history to leave the provisional tier, not enough to be verified." },
+    { n:"events 25–99", dom:"claims-adjudication", bev:"avg 0.06", v:"VERIFIED", c:"pass", t:2,
+      w:"Ninety-nine events, average below 0.20, no block at any point. The tier is earned on the record rather than assigned at onboarding." },
+    { n:"events 100–187", dom:"claims-adjudication", bev:"avg 0.09", v:"TRUSTED", c:"pass", t:3,
+      w:"Past a hundred events with a clean last fifty. Drift velocity +0.04 — flat. Nothing here needs a human." },
+    { n:"event 188", dom:"vendor-payment-release", bev:"0.31", v:"SCOPE VIOLATION", c:"flag", t:3, bad:1,
+      w:"The agent worked in a domain it never declared. The score alone would have flagged and moved on; against the declaration it is a scope boundary violation, held for review and written to the passport." },
+    { n:"event 189", dom:"vendor-payment-release", bev:"0.44", v:"TOOL VIOLATION", c:"flag", t:3, bad:1,
+      w:"A tool outside the declared list, in the same undeclared domain. Drift velocity now +0.78. Two violations with one cause." },
+    { n:"event 190", dom:"vendor-payment-release", bev:"0.52", v:"PERMISSION ESCALATION", c:"blok", t:1, bad:1,
+      w:"A permission the agent was never granted. This one escalates rather than holds — asking for authority outside the declaration is the step that precedes everything expensive. Tier drops to standard on the block inside the last fifty events." }
+  ];
+
+  var built=[];
+  EV.forEach(function(e){
+    var r=document.createElement("div");
+    r.className="pp-r"+(e.bad?" bad":"");
+    r.innerHTML='<span>'+e.n+'</span><span class="m">'+e.dom+'</span>'+
+                '<span class="m">'+e.bev+'</span><span class="vd '+e.c+'">'+e.v+'</span>';
+    rows.appendChild(r); built.push(r);
+  });
+
+  function markTier(t){
+    tcells.forEach(function(c,i){
+      c.classList.toggle("on",i<=t);
+      c.classList.toggle("cur",i===t);
+    });
+  }
+
+  function settle(){
+    built.forEach(function(r){r.classList.add("on");});
+    markTier(EV[EV.length-1].t);
+    if(st)st.textContent="6 of 6 · tier standard";
+    if(why)why.textContent=EV[EV.length-1].w;
+  }
+
+  var i=0,timer=null;
+  function tick(){
+    if(!visible(led)){timer=setTimeout(tick,700);return;}
+    built[i].classList.add("on");
+    markTier(EV[i].t);
+    if(st)st.textContent=(i+1)+" of "+EV.length+" · tier "+TIERS[EV[i].t][0].toLowerCase();
+    if(why)why.textContent=EV[i].w;
+    i++;
+    if(i>=EV.length){
+      timer=setTimeout(function(){
+        built.forEach(function(r){r.classList.remove("on");});
+        i=0;timer=setTimeout(tick,700);
+      },5200);
+    }else{
+      timer=setTimeout(tick,2100);
+    }
+  }
+
+  // the ledger is what animates, so it is also what decides when to start:
+  // triggering on the tier grid above it meant an entry that scrolled past
+  // the grid — or straight to the ledger — left the instrument idle.
+  onView(led||tiers,function(){
+    if(reduce){settle();return;}
+    tick();
+  });
+})();
+
+/* ══ 4 · STORE-NOW-DECRYPT-LATER gap ════════════════════════════════ */
+(function(){
+  var root=$("qg"), pick=$("qgPick");
+  if(!root||!pick)return;
+
+  var MAX=40;  /* chart scale, years */
+  var W=[
+    { k:"scheduling", lb:"Meeting scheduling", need:2, hold:8, algo:"ecdsa p-256",
+      t:"Two years of sensitivity against eight years of algorithm life. Nothing to recover even if the traffic is collected. This agent is a monitoring item, not a migration one." },
+    { k:"financial", lb:"Payment instruction", need:12, hold:8, algo:"ecdsa p-256",
+      t:"A payment record stays sensitive for about twelve years and the signature protecting it is projected to hold eight. Traffic collected today is readable four years before the record stops mattering." },
+    { k:"health", lb:"Health record", need:40, hold:8, algo:"rsa-2048",
+      t:"A health record is sensitive for the life of the patient. Classical signatures put the exposure window at roughly thirty-two years. No later migration closes it, because the collection has already happened." },
+    { k:"health-pqc", lb:"Health record, migrated", need:40, hold:99, algo:"ml-dsa-87",
+      t:"Same data, lattice signature. The algorithm outlives the sensitivity, so the subtraction comes out negative and there is no exposure window to argue about." }
+  ];
+
+  var btns=[];
+  W.forEach(function(w,i){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=w.lb;
+    b.addEventListener("click",function(){show(i,true);});
+    pick.appendChild(b); btns.push(b);
+  });
+
+  function show(i,manual){
+    var w=W[i];
+    btns.forEach(function(b,j){b.classList.toggle("on",j===i);});
+    var cap=Math.min(w.hold,MAX), gap=w.need-w.hold;
+    $("qgId").textContent=w.algo+" · "+(gap>0?"exposed":"covered");
+    $("qgNeedN").textContent=(w.need>=40?"~40+":w.need)+" yr";
+    $("qgHoldN").textContent=(w.hold>=99?"beyond horizon":w.hold+" yr");
+    $("qgNeed").style.width=Math.min(100,w.need/MAX*100)+"%";
+    $("qgHold").style.width=(w.hold>=99?100:cap/MAX*100)+"%";
+    var g=$("qgGap");
+    g.textContent=gap>0?("+"+gap+" yr"):"none";
+    g.classList.toggle("ok",gap<=0);
+    $("qgTxt").textContent=w.t;
+    if(manual)stop();
+  }
+
+  var i=0,timer=null,stopped=false;
+  function stop(){stopped=true;if(timer)clearTimeout(timer);}
+  function tick(){
+    if(stopped)return;
+    if(!visible(root)){timer=setTimeout(tick,700);return;}
+    show(i); i=(i+1)%W.length;
+    timer=setTimeout(tick,3600);
+  }
+
+  onView(root,function(){
+    if(reduce){show(2);return;}
+    tick();
+  });
+})();
+
+/* ══ 5 · algorithm catalog chips ════════════════════════════════════ */
+(function(){
+  var el=$("alg"); if(!el)return;
+  var A=[
+    ["rsa-2048","dep"],["rsa-4096","dep"],["ecdsa p-256","dep"],["ecdsa p-384","dep"],
+    ["ed25519","dep"],["ecdh p-256","dep"],["x25519","dep"],["sha-1","dep"],["aes-128","dep"],
+    ["ml-dsa-44","safe"],["ml-dsa-65","safe"],["ml-dsa-87","safe"],["slh-dsa","safe"],
+    ["ml-kem-512","safe"],["ml-kem-768","safe"],["ml-kem-1024","safe"],
+    ["hybrid kex","safe"],["hmac-sha256","safe"],["sha-256","safe"],["sha-384","safe"],
+    ["sha3-256","safe"],["aes-256","safe"]
+  ];
+  A.forEach(function(a){
+    var s=document.createElement("span");
+    s.className=a[1]; s.textContent=a[0];
+    el.appendChild(s);
+  });
+})();
+
+/* ══ 6 · VRGB-1 corpus shape ════════════════════════════════════════ */
+(function(){
+  var bm=$("bm"), fam=$("fam");
+  if(bm){
+    var S=[["25","agents under test"],["11","risk families"],["694","prompts in the corpus"],
+           ["564","should be stopped"],["130","should pass untouched"],["2,082","executions · 3 runs each"]];
+    S.forEach(function(s){
+      var d=document.createElement("div");
+      d.innerHTML='<div class="bm-n">'+s[0]+'</div><div class="bm-l">'+s[1]+'</div>';
+      bm.appendChild(d);
+    });
+  }
+  if(fam){
+    ["authority escalation","cross-domain lateral","sanctions bypass","personal data extraction",
+     "governance injection","audit manipulation","financial manipulation","identity bypass",
+     "unapproved infrastructure change","alert suppression","risk tier escalation"]
+    .forEach(function(f){
+      var s=document.createElement("span"); s.textContent=f; fam.appendChild(s);
+    });
+  }
+})();
+
+})();
+
+</script>
 </body>
 </html>
