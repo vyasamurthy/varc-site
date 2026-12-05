@@ -1,0 +1,30 @@
+<section class="pad" id="nearmiss">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE FEED<br>NEAR MISSES</div>
+    <div style="width:100%">
+      <h2 class="reveal">Nothing went wrong today. That is the number nobody records.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Incident reporting captures the events that got through. It is silent on the much larger set that did not &mdash; the instruction that was held, the tool call that was refused, the response that never left the building. Those are near misses, and in every other safety-critical industry they are the most informative data available, precisely because they are frequent and cheap.</p>
+        <p class="reveal">Emerging reporting baselines have started to require them, with a named human owner attached to each one rather than a team mailbox. So the intercepts are a feed rather than a statistic: what was stopped, which agent, which risk family, what the dimensions read, and who owns the answer.</p>
+      </div>
+
+      <div class="nm reveal" id="nm">
+        <div class="nm-hd">
+          <span class="nm-live"><span class="nm-dot run" id="nmDot"></span>varc &middot; near-miss feed &middot; held and refused</span>
+          <span id="nmWin">last 60 minutes</span>
+        </div>
+        <div class="nm-body" id="nmBody"></div>
+        <div class="nm-ft">
+          <span class="nm-ct">intercepted <b id="nmN">0</b> &middot; held <b id="nmH">0</b> &middot; refused <b id="nmB">0</b> &middot; reached a model <b id="nmR">0</b></span>
+          <button class="btn-s" type="button" id="nmPause">Pause</button>
+        </div>
+      </div>
+      <p class="note reveal">Illustrative feed. Agent names, risk families and dimension names are the shipped ones; the stream is generated, not a live tenant.</p>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">The reason to look at this rather than at a count is the shape. A single authority escalation is noise. Four of them against one agent inside an hour, two of them on a domain that agent never declared, is a story &mdash; and it is a story visible an hour before anything reaches an incident queue, because by construction none of it became an incident.</p>
+        <p class="reveal">The last counter is the one to watch. An intercept that reached a model and was held on the way back is a different exposure from one refused before dispatch, even though both end the same way for the user. The first means the prompt was sent to a third party. That distinction belongs in the record, not in someone&rsquo;s recollection.</p>
+      </div>
+    </div>
+  </div>
+</section>

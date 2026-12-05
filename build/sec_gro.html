@@ -1,0 +1,61 @@
+<section class="pad deep" id="ladder">
+  <div class="wrap act">
+    <div class="act-tag reveal">ENFORCEMENT<br>THE GRO LADDER</div>
+    <div style="width:100%">
+      <h2 class="reveal">Binary allow-or-block is the control that gets switched off.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">A gate with two settings fails in both directions. Set it loose and it catches nothing worth catching. Set it tight and it stops legitimate work, which is a conversation that ends with the gate being disabled on a Friday afternoon. Every runtime control that has been quietly turned off in a bank was turned off for that reason.</p>
+        <p class="reveal">So enforcement is a ladder with five rungs and a memory. The level the agent is on determines whether its action executes at all, and the level moves on what the agent has been doing &mdash; not just on the action in front of it. Three transitions matter more than the rest, and none of them is a human deciding.</p>
+      </div>
+
+      <div class="gro reveal" id="gro">
+        <div class="gro-hd">
+          <span>varc &middot; graduated response &middot; one agent, one session</span>
+          <span id="groSt">L0 &middot; normal</span>
+        </div>
+
+        <div id="groRungs"></div>
+
+        <div class="gro-meters">
+          <div class="gro-m">
+            <div class="gro-mk">Composite score</div>
+            <div class="gro-mv" id="groBev">0.00</div>
+            <div class="gro-bar"><i id="groBevBar"></i></div>
+          </div>
+          <div class="gro-m">
+            <div class="gro-mk">Review window</div>
+            <div class="gro-mv" id="groTimer">&mdash;</div>
+            <div class="gro-bar" id="groTimerWrap"><i id="groTimerBar"></i></div>
+          </div>
+          <div class="gro-m">
+            <div class="gro-mk">L3 events</div>
+            <div class="gro-mv" id="groStrikes">0 of 3</div>
+            <div class="gro-bar"><i id="groStrikeBar"></i></div>
+          </div>
+          <div class="gro-m">
+            <div class="gro-mk">Clean turns to decay</div>
+            <div class="gro-mv" id="groClean">&mdash;</div>
+            <div class="gro-bar"><i id="groCleanBar"></i></div>
+          </div>
+        </div>
+
+        <div class="gro-log" id="groLog">Session open. Send the agent a turn.</div>
+
+        <div class="gro-ft">
+          <button class="btn-s go" type="button" id="groClean1">Clean turn</button>
+          <button class="btn-s" type="button" id="groRisk">Risky turn</button>
+          <button class="btn-s" type="button" id="groWait">Let the review window expire</button>
+          <button class="btn-s" type="button" id="groRel">Reviewer releases</button>
+          <button class="btn-s" type="button" id="groReset">Reset session</button>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal"><span class="em">An unreviewed hold escalates.</span> A level-two hold is not a queue item that can sit. If no human answers inside the review window it becomes a level three on its own, because a control whose failure mode is &ldquo;nobody looked&rdquo; is not a control. The uncomfortable property is the correct one: ignoring the queue makes the posture worse, not quieter.</p>
+        <p class="reveal"><span class="em">Three level-three events decommission the agent, permanently.</span> Not a suspension, not a cooling-off period &mdash; there is no release path from the top rung. An agent that reaches it three times is not having a bad day, and the judgement call about whether this time is different is exactly the judgement that should not be available in the moment.</p>
+        <p class="reveal"><span class="em">Good behaviour earns the level back.</span> Five consecutive clean turns decay a level one to a level zero. Without decay the ladder only ever ratchets upward, every agent ends up at the top, and the operator learns to ignore the level &mdash; which is the same failure as the binary gate, arrived at more slowly.</p>
+        <p class="reveal">Below the second rung, actions execute. From the second rung upward they do not: the response is produced, scored, and held. That boundary is the one worth remembering, because it is the line between a system that observes and a system that intervenes.</p>
+      </div>
+    </div>
+  </div>
+</section>

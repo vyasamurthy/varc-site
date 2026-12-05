@@ -1,0 +1,32 @@
+<section class="pad deep" id="chain">
+  <div class="wrap act">
+    <div class="act-tag reveal">EVIDENCE<br>THE CHAIN</div>
+    <div style="width:100%">
+      <h2 class="reveal">Anyone can produce a log. The question is whether it can be edited afterwards.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">An examiner asking for evidence of a governance decision is not really asking what the system decided. They are asking whether the record of the decision is the record that was written at the time &mdash; or a record that has been through someone&rsquo;s hands since. A log file cannot answer that question about itself. Neither can a database row, a dashboard export, or a PDF.</p>
+        <p class="reveal">Each governance record carries the hash of the one before it. That single property changes what a record is: altering any record changes its hash, which breaks the link held by the next one, and every record after it. There is no edit that leaves the chain intact, and there is no partial repair &mdash; the damage propagates forward to the present.</p>
+      </div>
+
+      <div class="ec reveal" id="ec">
+        <div class="ec-hd">
+          <span>varc &middot; attestation chain &middot; hash-linked governance records</span>
+          <span id="ecSt">building</span>
+        </div>
+        <div class="ec-chain" id="ecChain"></div>
+        <div class="ec-vd" id="ecVd">&mdash;</div>
+        <div class="ec-ft">
+          <button class="btn-s" type="button" id="ecTamper">Alter record 04</button>
+          <button class="btn-s go" type="button" id="ecVerify">Verify the chain</button>
+          <button class="btn-s" type="button" id="ecReset">Rebuild</button>
+        </div>
+      </div>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">Try it. Alter the fourth record &mdash; change a score, soften a verdict, adjust a timestamp, it does not matter which &mdash; then verify. Verification walks forward from the first record and stops at exactly the point where a stored link stops matching what it should be. Everything downstream is marked unverifiable rather than wrong, which is the honest finding: those records may be perfectly accurate, but the chain can no longer say so.</p>
+        <p class="reveal">This is also why the signing algorithm travels inside each record rather than being a deployment detail. A chain that was sealed under one algorithm and is being verified under another has to say so, or the verification is answering a different question than the one asked.</p>
+        <p class="reveal">What an examiner gets is not a promise that nobody altered the record. It is a cheap, repeatable test that they can run themselves, that anyone can run, and that returns the same answer every time. That is a materially different thing from an assurance.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.join(__dirname,'index.html');
+const URL='file://'+path.join(__dirname,'..','index.html');
 (async()=>{
   const b=await chromium.launch();
   const pg=await b.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:2});

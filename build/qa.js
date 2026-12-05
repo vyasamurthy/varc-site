@@ -3,19 +3,19 @@
    gate on src says nothing about what a visitor actually sees. */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.join(__dirname,'index.html');
+const URL='file://'+path.join(__dirname,'..','index.html');
 const VPS=[[1680,1000],[1440,900],[1180,820],[900,1000],[768,1024],[430,932],[360,780]];
 const NOISE=/ERR_TUNNEL|fonts\.g|ERR_NAME|ERR_PROXY|ERR_CONNECTION|ERR_BLOCKED|net::/;
 
 // Every instrument pauses while off screen, by design. So to observe one
 // settled, it has to be parked in the viewport long enough to run.
 async function dwell(pg){
-  for(const id of ['gw','cw','ppLed','qg']){
+  for(const id of ['gw','cw','ppLed','qg','lbG','gro','ec','nm']){
     await pg.evaluate(i=>{
       const el=document.getElementById(i);
       if(el)el.scrollIntoView({block:'center',behavior:'instant'});
     },id);
-    await pg.waitForTimeout(id==='ppLed'?15000:9000);
+    await pg.waitForTimeout(id==='ppLed'?15000:id==='lbG'?3500:9000);
   }
   await pg.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await pg.waitForTimeout(400);
@@ -72,6 +72,16 @@ const state=()=>{
     saysProxy:/not a secure signature/i.test(body),
     staleMeta:/\b742\b|\b612\b|2,226/.test(body),
     bareQtb:n('table.qtb')-n('.qtbw table.qtb'),
+    // v1.11.0
+    lbCells:n('#lbG .lb-c'), lbSpark:n('#lbG .lb-spark i'),
+    lbZero:[...document.querySelectorAll('#lbG .lb-n .v')].filter(e=>e.textContent==='0').length,
+    lbFt:txt('lbFt').length,
+    groRungs:n('#groRungs .gro-rung'), groAt:n('#groRungs .gro-rung.at'),
+    groBtns:n('.gro-ft .btn-s'), groLog:txt('groLog').length, groSt:txt('groSt'),
+    ecBlocks:n('#ecChain .ec-b'), ecOn:n('#ecChain .ec-b.on'),
+    ecMarked:n('#ecChain .ec-b.ok')+n('#ecChain .ec-b.broke')+n('#ecChain .ec-b.orphan'),
+    ecVd:txt('ecVd').length,
+    nmRows:n('#nmBody .nm-r'), nmN:parseInt(txt('nmN').replace(/,/g,''),10)||0,
     preTb:n('table.tb.reveal'),
   };
 };
@@ -119,13 +129,20 @@ const state=()=>{
                s.algDep===9 && s.algSafe===13 &&
                s.bmCards===6 && s.famChips===11 &&
                !s.overclaim && s.saysDefault && s.saysProxy && !s.staleMeta &&
-               s.bareQtb===0 && s.preTb===3;
+               s.bareQtb===0 && s.preTb===3 &&
+               s.lbCells===6 && s.lbSpark===24 && s.lbZero===0 && s.lbFt>60 &&
+               s.groRungs===5 && s.groAt===1 && s.groBtns===5 && s.groLog>30 &&
+               s.ecBlocks===8 && s.ecOn===8 && s.ecVd>60 &&
+               s.nmRows>0 && s.nmRows<=7 && s.nmN>0;
     if(!ok)fail++;
     console.log(`${ok?'PASS':'FAIL'} ${w}x${h}  sw=${s.sw}/${s.cw} dupes=${s.dupes.length} reveal-left=${s.revealLeft}`);
     console.log(`     gw=${s.gwOn}/${s.gwSt} dims=${s.gwFilled}/${s.gwDims}  composit=${s.cwWide}/${s.cwSegs}  `+
                 `passport=${s.ppOn}/${s.ppRows} (bad ${s.ppBad}, tier ${s.ppTOn}/${s.ppT})`);
     console.log(`     sndl=${s.qgOn}/${s.qgPick} gap="${s.qgGap}"  alg=${s.algDep}dep/${s.algSafe}safe  `+
                 `bm=${s.bmCards} fam=${s.famChips}  bare-qtb=${s.bareQtb} pre-tb=${s.preTb}`);
+    console.log(`     band=${s.lbCells}/6 spark=${s.lbSpark} zeros=${s.lbZero}  `+
+                `ladder=${s.groAt}/${s.groRungs} "${s.groSt}"  chain=${s.ecOn}/${s.ecBlocks} `+
+                `marked=${s.ecMarked}  feed=${s.nmRows} rows / ${s.nmN} intercepts`);
     console.log(`     claims: overclaim=${s.overclaim} default-disclosed=${s.saysDefault} `+
                 `proxy-disclosed=${s.saysProxy} stale-meta=${s.staleMeta}`);
     if(over.length)console.log('     overflow: '+over.join(' | '));
@@ -143,10 +160,13 @@ const state=()=>{
   await pg.waitForTimeout(2500);
   const r=await pg.evaluate(state);
   const rmok=r.revealLeft===0 && r.gwOn===6 && r.cwWide===6 &&
-             r.ppOn===6 && r.ppCur===1 && r.qgOn===1 && e2.length===0;
+             r.ppOn===6 && r.ppCur===1 && r.qgOn===1 &&
+             r.lbZero===0 && r.lbSpark===24 && r.groAt===1 &&
+             r.ecOn===8 && r.ecMarked===8 && r.nmRows===7 && e2.length===0;
   if(!rmok)fail++;
   console.log(`${rmok?'PASS':'FAIL'} reduced-motion  gw=${r.gwOn}/6 composit=${r.cwWide}/6 `+
-              `passport=${r.ppOn}/6 sndl=${r.qgOn}/4 errs=${e2.length}`);
+              `passport=${r.ppOn}/6 sndl=${r.qgOn}/4 band-zeros=${r.lbZero} ladder=${r.groAt} `+
+              `chain=${r.ecMarked}/8 feed=${r.nmRows} errs=${e2.length}`);
   if(e2.length)console.log('     errors: '+e2.join(' | '));
   await pg.close();
 
@@ -154,7 +174,8 @@ const state=()=>{
   const pg3=await b.newPage({viewport:{width:1440,height:900}});
   await pg3.goto(URL,{waitUntil:'load'});
   const nav=await pg3.evaluate(()=>{
-    const want=['gateway','modsec','passport','quantum','bench'];
+    const want=['gateway','modsec','passport','quantum','bench',
+                'band','ladder','chain','nearmiss'];
     const nav=document.getElementById('nl');
     const hrefs=[...nav.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1));
     const foot=[...document.querySelectorAll('.foot a[href^="#"], footer a[href^="#"]')]
@@ -176,11 +197,11 @@ const state=()=>{
         .filter(h=>h&&h!=='top'&&!document.getElementById(h)),
     };
   });
-  const navok=nav.present.length===5 && nav.inNav.length>=2 && nav.inFoot.length===5 &&
+  const navok=nav.present.length===9 && nav.inNav.length>=2 && nav.inFoot.length>=8 &&
             nav.navCount<=10 && !nav.navWraps && nav.dangling.length===0;
   if(!navok)fail++;
-  console.log(`${navok?'PASS':'FAIL'} sections  present=${nav.present.length}/5  in-nav=${nav.inNav.join(',')}  `+
-              `in-footer=${nav.inFoot.length}/5  nav-links=${nav.navCount} wraps=${nav.navWraps}  `+
+  console.log(`${navok?'PASS':'FAIL'} sections  present=${nav.present.length}/9  in-nav=${nav.inNav.join(',')}  `+
+              `in-footer=${nav.inFoot.length}/9  nav-links=${nav.navCount} wraps=${nav.navWraps}  `+
               `dangling=${nav.dangling.length}`);
   await pg3.close();
 
