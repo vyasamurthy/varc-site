@@ -132,6 +132,7 @@ const state=()=>{
                s.bareQtb===0 && s.preTb===3 &&
                s.lbCells===6 && s.lbSpark===24 && s.lbZero===0 && s.lbFt>60 &&
                s.groRungs===5 && s.groAt===1 && s.groBtns===5 && s.groLog>30 &&
+               /held for review/i.test(s.groSt) &&
                s.ecBlocks===8 && s.ecOn===8 && s.ecVd>60 && s.ecMarked===8 &&
                s.nmRows>0 && s.nmRows<=7 && s.nmN>0;
     if(!ok)fail++;
@@ -206,6 +207,6 @@ const state=()=>{
   await pg3.close();
 
   await b.close();
-  console.log(fail?`\n${fail} FAILING CHECK(S)`:'\nALL v1.10.0 CHECKS PASS');
+  console.log(fail?`\n${fail} FAILING CHECK(S)`:'\nALL v1.11.0 CHECKS PASS');
   process.exit(fail?1:0);
 })();

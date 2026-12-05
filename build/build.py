@@ -220,6 +220,10 @@ assert_("unverifiable rather than wrong" in low,
 assert_("Wait for the panel to actually be on screen" in src,
         "the chain demo must wait for visibility, not fire once")
 
+# a 300-second review window compressed to four seconds is not a window
+assert_("var TICK_MS=1000;" in src,
+        "the review window must run slow enough to read")
+
 assert_("that is the number nobody records" in low,
         "the near-miss framing is missing")
 assert_("not a customer figure" in low,

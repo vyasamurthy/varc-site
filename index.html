@@ -3560,8 +3560,13 @@ function grp(n){return n.toLocaleString("en-US");}
   });
 
   var WINDOW=300;          /* seconds, as enforced */
-  var TICK_MS=90;          /* compressed for the page */
-  var TICK_S=6;            /* seconds of the window per tick */
+  var TICK_S=6;            /* seconds of the window burned per tick */
+  /* At 90ms a tick the 300-second window ran out in four and a half seconds,
+     so every visitor watched the hold blow straight through to L3 before they
+     had finished reading what a hold is. One second a tick puts the window at
+     about fifty seconds of real time — long enough to be a window, and the
+     expire button is there for anyone who does not want to wait. */
+  var TICK_MS=1000;
 
   var S={lv:0, bev:0, strikes:0, clean:0, left:0, timer:null, seen:[0]};
 
