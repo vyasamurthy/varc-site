@@ -117,6 +117,16 @@ src = sub1(src, '        <a href="#mcp">MCP server</a>\n',
            '        <a href="#bench">VRGB-1 benchmark</a>\n',
            "footer index")
 
+# 7c · canonical. Search Console reported "alternate page with proper
+#      canonical tag" on varc.live. Cause: every release also publishes a
+#      versioned snapshot at the site root, byte-identical to index.html, and
+#      NEITHER declared a canonical. Google picked one itself — and with
+#      nothing declared it could consolidate on varc-website-v1.11.0.html as
+#      easily as on the bare domain. Every other page already had a canonical;
+#      the homepage did not.
+CANON = '<link rel="canonical" href="https://varc.live/">'
+src = sub1(src, "<title>", CANON + "\n<title>", "canonical tag")
+
 # 8 · version string
 src = sub1(src, "VARC &middot; v" + PREV, "VARC &middot; v" + VERSION, "version string")
 
@@ -305,6 +315,10 @@ assert_(re.search(r"\.pp-r\{[^}]*max-height:0", _sty),
 for _ctx in (r"\.gw-ft \.note", r"\.qg-ft \.note", r"p\.note"):
     assert_(re.search(_ctx, _sty), "unstyled note context: %s" % _ctx)
 
+# the homepage must declare its own canonical, or the versioned snapshots
+# published beside it become candidates for it
+assert_('rel="canonical"' in src, "index.html must declare a canonical")
+
 # reduced motion, on every animated surface
 assert_("prefers-reduced-motion" in src, "no reduced-motion block in CSS")
 assert_(src.count('matchMedia("(prefers-reduced-motion: reduce)")') >= 3,
@@ -330,8 +344,16 @@ for i, blk in enumerate(blocks):
 # the generator lives in build/; the site it builds is the repo root, which
 # is what GitHub Pages serves
 SITE = HERE.parent
+
+# The snapshot is an archive, not a page. It stays crawlable so Google can
+# actually see the directive — a robots.txt Disallow would hide the noindex
+# and leave the duplicate in the index indefinitely.
+snap = src.replace(CANON, CANON + '\n<meta name="robots" content="noindex,follow">', 1)
+assert_('name="robots"' in snap and 'name="robots"' not in src,
+        "noindex must appear on the snapshot and never on index.html")
+
 out = SITE / ("varc-website-v%s.html" % VERSION)
-out.write_text(src)
+out.write_text(snap)
 (SITE / "index.html").write_text(src)
 print("ok  %s  %.1f KB  (%d ids, %d script blocks)"
       % (out.name, len(src) / 1024, len(ids), len(blocks)))
