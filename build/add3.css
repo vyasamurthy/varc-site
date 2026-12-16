@@ -1,0 +1,98 @@
+/* ── v1.12.0 instruments ───────────────────────────────────────────── */
+
+/* ══ platform adapters — dark section ═══════════════════════════════ */
+.iop{margin-top:28px;border:1px solid var(--rule-dk);border-radius:6px;overflow:hidden;
+  background:rgba(11,16,41,.45)}
+.iop-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--rule-dk);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-lt)}
+.iop-live{display:flex;align-items:center;gap:9px;min-width:0}
+.iop-dot{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none}
+.iop-dot.run{background:var(--gold);box-shadow:0 0 0 3px rgba(240,144,24,.2)}
+.iop-dot.ok{background:var(--ok-lt);box-shadow:0 0 0 3px rgba(91,209,174,.18)}
+.iop-g{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule-dk)}
+.iop-r{background:rgba(11,16,41,.6);padding:14px 16px;min-width:0;
+  display:grid;grid-template-columns:150px 1fr 1fr 96px;gap:14px;align-items:center;
+  opacity:.3;transition:opacity .4s,background .4s}
+.iop-r.on{opacity:1}
+.iop-r.on.ok{background:rgba(31,111,92,.1)}
+.iop-k{font:600 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.02em;color:var(--gold-lt);min-width:0}
+.iop-a,.iop-b{min-width:0}
+.iop-a{font:400 12.5px/1.5 'IBM Plex Sans',sans-serif;color:rgba(246,247,251,.62)}
+.iop-b{font:500 12.5px/1.5 'IBM Plex Sans',sans-serif;color:var(--bone)}
+.iop-s{font:500 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;padding:6px 8px;border-radius:3px;
+  text-align:center;white-space:nowrap;background:rgba(246,247,251,.07);color:var(--slate-lt)}
+.iop-r.on .iop-s{background:rgba(31,111,92,.2);color:var(--ok-lt)}
+.iop-ft{padding:13px 16px;border-top:1px solid var(--rule-dk);
+  font:500 10.5px/1.6 'IBM Plex Mono',monospace;color:#79839F}
+
+/* ══ intent classifier — light section ══════════════════════════════ */
+.itn{margin-top:28px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.itn-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--rule-soft);background:var(--paper);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.itn-q{padding:18px 16px;border-bottom:1px solid var(--rule-soft);min-height:30px;
+  font:400 13.5px/1.6 'IBM Plex Mono',monospace;color:var(--navy-ink)}
+.itn-q b{color:var(--gold-deep);font-weight:600}
+.itn-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--rule-soft)}
+.itn-c{background:#fff;padding:14px 16px;min-width:0;opacity:0;transform:translateY(5px);
+  transition:opacity .4s,transform .4s}
+.itn-c.on{opacity:1;transform:none}
+.itn-k{font:500 9.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.itn-v{font:600 15px/1.35 'IBM Plex Sans',sans-serif;color:var(--navy-ink);margin-top:7px;
+  overflow-wrap:break-word;word-break:normal}
+/* the intent id is an identifier, not prose: mono, smaller, and allowed to
+   break only at the dot. Measured in the fallback font, which is wider than
+   IBM Plex Sans, so this holds on one line in production too. */
+.itn-c:first-child .itn-v{font:600 12.5px/1.45 'IBM Plex Mono',monospace;letter-spacing:-.01em}
+.itn-v.r1{color:var(--ok)}
+.itn-v.r2{color:var(--navy)}
+.itn-v.r3{color:var(--warn)}
+.itn-v.r4{color:var(--gold-deep)}
+.itn-v.r5{color:var(--crit)}
+.itn-d{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.itn-d i{font:500 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;font-style:normal;
+  padding:5px 7px;border-radius:3px;background:var(--paper-2);color:var(--navy)}
+.itn-d i.hot{background:rgba(240,144,24,.17);color:var(--gold-deep)}
+.itn-ft{padding:13px 16px;border-top:1px solid var(--rule-soft);background:var(--paper);
+  font:500 10.5px/1.6 'IBM Plex Mono',monospace;color:var(--slate)}
+
+/* ══ capability manifest — dark section ═════════════════════════════ */
+.mfd{margin-top:28px;border:1px solid var(--rule-dk);border-radius:6px;overflow:hidden;
+  background:rgba(11,16,41,.45)}
+.mfd-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--rule-dk);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-lt)}
+.mfd-g{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule-dk)}
+.mfd-r{background:rgba(11,16,41,.6);padding:14px 16px;min-width:0;
+  display:grid;grid-template-columns:110px 1fr 1fr 118px;gap:14px;align-items:center;
+  opacity:.3;transition:opacity .4s,background .4s}
+.mfd-r.on{opacity:1}
+.mfd-r.on.hit{background:rgba(199,56,43,.13)}
+.mfd-k{font:500 9.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--slate-lt)}
+.mfd-d,.mfd-o{min-width:0;font:400 12.5px/1.5 'IBM Plex Mono',monospace;word-break:break-word}
+.mfd-d{color:rgba(246,247,251,.58)}
+.mfd-o{color:var(--bone)}
+.mfd-r.on.hit .mfd-o{color:var(--crit-lt)}
+.mfd-s{font:500 9.5px/1.35 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:6px 8px;border-radius:3px;
+  text-align:center;background:rgba(31,111,92,.2);color:var(--ok-lt)}
+.mfd-r.on.hit .mfd-s{background:rgba(199,56,43,.2);color:var(--crit-lt)}
+.mfd-vd{padding:15px 16px;border-top:1px solid var(--rule-dk);
+  font:400 13.5px/1.6 'IBM Plex Sans',sans-serif;color:var(--bone)}
+.mfd-vd b{color:var(--gold-lt);font-weight:600}
+.mfd-ft{padding:13px 16px;border-top:1px solid var(--rule-dk);
+  font:500 10.5px/1.6 'IBM Plex Mono',monospace;color:#79839F}
+
+/* ══ responsive ═════════════════════════════════════════════════════ */
+@media(max-width:860px){
+  .iop-r{grid-template-columns:1fr;gap:7px}
+  .iop-s{justify-self:start;padding:6px 10px}
+  .mfd-r{grid-template-columns:1fr;gap:7px}
+  .mfd-s{justify-self:start;padding:6px 10px}
+  .itn-q{font-size:12.5px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .iop-r,.mfd-r,.itn-c{transition:none}
+}

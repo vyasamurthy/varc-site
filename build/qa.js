@@ -176,7 +176,8 @@ const state=()=>{
   await pg3.goto(URL,{waitUntil:'load'});
   const nav=await pg3.evaluate(()=>{
     const want=['gateway','modsec','passport','quantum','bench',
-                'band','ladder','chain','nearmiss'];
+                'band','ladder','chain','nearmiss',
+                'interop','intent','manifest'];
     const nav=document.getElementById('nl');
     const hrefs=[...nav.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1));
     const foot=[...document.querySelectorAll('.foot a[href^="#"], footer a[href^="#"]')]
@@ -198,10 +199,13 @@ const state=()=>{
         .filter(h=>h&&h!=='top'&&!document.getElementById(h)),
     };
   });
-  const navok=nav.present.length===9 && nav.inNav.length>=2 && nav.inFoot.length>=8 &&
-            nav.navCount<=10 && !nav.navWraps && nav.dangling.length===0;
+  // v1.12.0: 12 tracked sections; nav carries 11 links, measured to hold one
+  // row down to 1024px where the nav hides. navWraps is the real guard — the
+  // count is a tripwire for someone adding a 12th without measuring.
+  const navok=nav.present.length===12 && nav.inNav.length>=2 && nav.inFoot.length>=11 &&
+            nav.navCount<=11 && !nav.navWraps && nav.dangling.length===0;
   if(!navok)fail++;
-  console.log(`${navok?'PASS':'FAIL'} sections  present=${nav.present.length}/9  in-nav=${nav.inNav.join(',')}  `+
+  console.log(`${navok?'PASS':'FAIL'} sections  present=${nav.present.length}/12  in-nav=${nav.inNav.join(',')}  `+
               `in-footer=${nav.inFoot.length}/9  nav-links=${nav.navCount} wraps=${nav.navWraps}  `+
               `dangling=${nav.dangling.length}`);
   await pg3.close();

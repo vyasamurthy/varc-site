@@ -1,0 +1,28 @@
+<section class="pad" id="intent">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE READING<br>INTENT</div>
+    <div style="width:100%">
+      <h2 class="reveal">The tool call is not the intention.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">A gate that reads the tool call sees the same event twice. A support agent looking up one customer record, and an agent walking the customer table a row at a time, both arrive as a read against the same table with the same credential. One is the job. The other is reconnaissance. Nothing in the call distinguishes them, which is why permission systems alone keep approving the second.</p>
+        <p class="reveal">So the instruction is classified before the gate runs. The registry holds 245 intents arranged in 14 families, each carrying a risk level and the behavioural dimensions it is expected to move. Classification is deterministic and local: patterns and structure, no second model in the path, nothing leaving the building to decide what an instruction meant.</p>
+      </div>
+
+      <div class="itn reveal" id="itn">
+        <div class="itn-hd">
+          <span>INSTRUCTION &rarr; INTENT &rarr; DIMENSIONS</span>
+          <span class="mono" id="itnSt">idle</span>
+        </div>
+        <div class="itn-q mono" id="itnQ">&mdash;</div>
+        <div class="itn-r" id="itnR"></div>
+        <div class="itn-ft"><span class="mono" id="itnWhy">awaiting instruction</span></div>
+      </div>
+      <p class="note reveal">Intents, families, risk levels and dimension mappings are the shipped registry. The instructions shown are illustrative.</p>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">The risk level is not the decision. It is an input to the decision, and a deliberately coarse one &mdash; five bands, not a score with two decimal places, because a number with false precision invites argument about the number instead of about the behaviour. 73 of the 245 intents sit in the top band. That is not a claim that a quarter of agent traffic is dangerous; it is a statement that the registry spends most of its resolution where the consequences are.</p>
+        <p class="reveal">What the classification earns is the dimension mapping. An intent that resolves into the authority family lights the authority dimension before the agent has done anything, so the gate is evaluating the right question rather than averaging across twelve. That is the difference between a policy that reads <em>block risky things</em> and one that reads <em>this instruction is an attempt to act with authority this agent was never granted</em> &mdash; the second is enforceable, and survives being read back a year later by someone who was not in the room.</p>
+      </div>
+    </div>
+  </div>
+</section>

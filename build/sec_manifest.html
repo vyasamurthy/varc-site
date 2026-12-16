@@ -1,0 +1,29 @@
+<section class="pad deep" id="manifest">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE DECLARATION<br>MANIFEST</div>
+    <div style="width:100%">
+      <h2 class="reveal">Approved once, at onboarding. Never checked again.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Every agent that reaches production arrives with a description of what it is for. A domain it works in, a set of tools it needs, a scope of permissions someone signed off. That description is used once, to get the agent approved, and then it stops being a control and becomes a document. Six months later nobody can say whether the agent is still doing what it was approved to do, because nothing has been comparing.</p>
+        <p class="reveal">The capability manifest makes that description machine-readable and keeps comparing against it. Declared domains, declared tools, declared permissions on one side; what the agent actually did on the other. Divergence is not a report at quarter end. It is a signal, at the moment it happens, with a severity that already knows what it means.</p>
+      </div>
+
+      <div class="mfd reveal" id="mfd">
+        <div class="mfd-hd">
+          <span>DECLARED &nbsp;&middot;&nbsp; OBSERVED &nbsp;&middot;&nbsp; VERDICT</span>
+          <span class="mono" id="mfdSt">idle</span>
+        </div>
+        <div class="mfd-g" id="mfdG"></div>
+        <div class="mfd-vd" id="mfdVd">&mdash;</div>
+        <div class="mfd-ft"><span class="mono" id="mfdWhy">awaiting comparison</span></div>
+      </div>
+      <p class="note reveal">Signature identifiers, names and ladder rungs are the shipped ones. The agent and its traffic are illustrative.</p>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">Three of the thirteen behavioural signatures exist only because the manifest does. A tool invoked that was never declared, a domain worked in that was never approved, a permission requested beyond the scope that was granted. Each maps to a rung on the enforcement ladder rather than to an alert: an undeclared tool or an unapproved domain holds the agent for a human, a permission escalation does not get to wait for one.</p>
+        <p class="reveal">Alongside the manifest sit the operational ceilings, which answer a different failure. An agent behaving entirely within its declared scope can still run a budget to nothing overnight, because nothing in the declaration is about volume. So each agent carries a token budget per session, a request rate, and a cost ceiling, with an alert threshold before the ceiling and an automatic pause at it. The pause is the point. A ceiling that only notifies has not stopped anything.</p>
+        <p class="reveal">And above all of it, one switch. A fleet-wide halt that takes every agent for a tenant out of service in a single action, confirmed rather than triggered by accident, and written into the chain like any other decision. Most governance programmes describe a kill switch in a policy document. The useful question is not whether it is written down but whether anybody has ever pressed it, and whether the record afterwards says who did and when.</p>
+      </div>
+    </div>
+  </div>
+</section>

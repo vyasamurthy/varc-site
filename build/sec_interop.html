@@ -1,0 +1,29 @@
+<section class="pad deep" id="interop">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE PLATFORMS<br>INTEROP</div>
+    <div style="width:100%">
+      <h2 class="reveal">Someone else already issued the identity. Govern anyway.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Through 2026 the cloud platforms stopped treating agents as ordinary workloads and started shipping primitives of their own: stable role-scoped identity tokens, workload-bound certificates with a registry behind them, per-session cost authorisation, and deterministic policy formats compiled from written intent. Each one is good. Each one governs the agents running on that platform, on that platform&rsquo;s terms, in that platform&rsquo;s console.</p>
+        <p class="reveal">An enterprise does not run on one platform. It runs agents on two or three, plus whatever a vendor embedded in a SaaS product it already bought. The primitives do not compose. There is no single answer to what the estate did yesterday and who said it could, because the question has to be asked three times in three consoles and the answers are not in the same units.</p>
+        <p class="reveal">So VARC does not issue a competing identity. It verifies the one the platform already issued, binds it to the agent it governs, and puts every decision taken against it on one evidence chain. The platform stays the source of identity. VARC becomes the source of the record.</p>
+      </div>
+
+      <div class="iop reveal" id="iop">
+        <div class="iop-hd">
+          <span class="iop-live"><span class="iop-dot" id="iopDot"></span>varc &middot; platform adapters &middot; verify, bind, attest</span>
+          <span class="mono" id="iopSt">idle</span>
+        </div>
+        <div class="iop-g" id="iopG"></div>
+        <div class="iop-ft"><span class="mono" id="iopWhy">awaiting handshake</span></div>
+      </div>
+      <p class="note reveal">Adapters are shipped and wired. The handshake shown is a replay against the published contract of each primitive, not a live tenant.</p>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">The distinction that matters is between issuing and verifying. An identity layer that issues its own tokens has to be adopted before it is useful, and it competes with the platform the customer has already standardised on. A layer that verifies accepts whatever the platform issued and asks a different question &mdash; not <em>who is this agent</em>, which the platform answered, but <em>was this agent permitted to do what it just did, and can that be proven later</em>. Only the second question survives an audit.</p>
+        <p class="reveal">The same logic runs through the policy adapters. VARC imports a deterministic policy written in a platform&rsquo;s own format, evaluates it against the behavioural dimensions, and exports its own decisions back in that format. Nobody is asked to rewrite a policy estate to be governed. The policy stays where it was authored; the evidence comes here.</p>
+        <p class="reveal">Cost joins the chain for the same reason. A spend ceiling enforced by the platform tells you a session stopped. It does not tell you which governance decision stopped it, or what the agent was attempting when it did. Attaching the cost event to the decision record makes the two readable as one fact, which is the form a finance review and a risk review can both use.</p>
+      </div>
+    </div>
+  </div>
+</section>

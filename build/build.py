@@ -8,7 +8,7 @@ run before anything is written. Refuses to write if any gate fails.
 import pathlib, re, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.11.0"
+VERSION = "1.12.0"
 PREV = "1.8.0"
 
 
@@ -20,6 +20,10 @@ def fail(msg):
 def assert_(cond, msg):
     if not cond:
         fail(msg)
+
+
+def low_i(t):
+    return t.lower()
 
 
 def read(p):
@@ -41,7 +45,7 @@ _styles = list(re.finditer(r"</style>", src))
 assert_(_styles, "no </style> in source")
 _last = _styles[-1]
 src = (src[:_last.start()] + "\n" + read("add.css") + "\n"
-       + read("add2.css") + "\n" + src[_last.start():])
+       + read("add2.css") + "\n" + read("add3.css") + "\n" + src[_last.start():])
 
 # 2 · gateway + MODSEC go in after MCP, before the Policy Bus section
 src = sub1(src, '<section class="pad deep" id="defence">',
@@ -90,16 +94,34 @@ src = sub1(src, '<section class="pad" id="loop">',
            read("sec_chain.html") + '\n<section class="pad" id="loop">',
            "evidence chain")
 
+# 6a2 · v1.12.0 sections
+#   interop sits immediately before the gateway it generalises: the gateway
+#   is one model surface, interop is every platform primitive around it
+src = sub1(src, '<section class="pad deep" id="gateway">',
+           read("sec_interop.html") + '\n<section class="pad deep" id="gateway">',
+           "platform interop")
+#   intent runs before the enforcement ladder, because classification is what
+#   the ladder is deciding on
+src = sub1(src, '<section class="pad deep" id="ladder">',
+           read("sec_intent.html") + '\n<section class="pad deep" id="ladder">',
+           "intent inference")
+#   the manifest follows the passport whose violations it generates
+src = sub1(src, '<section class="pad" id="nearmiss">',
+           read("sec_manifest.html") + '\n<section class="pad" id="nearmiss">',
+           "capability manifest")
+
 # 6b · instruments — appended inside a new trailing script block
 src = sub1(src, "</body>",
            "<script>\n" + read("add.js") + "\n</script>\n"
-           "<script>\n" + read("add2.js") + "\n</script>\n</body>",
+           "<script>\n" + read("add2.js") + "\n</script>\n"
+           "<script>\n" + read("add3.js") + "\n</script>\n</body>",
            "instruments")
 
 # 7 · nav: Gateway, Passport, Post-quantum. The nav list is the one place a
 #     new section becomes reachable without scrolling the whole page.
 src = sub1(src, '      <a href="#mcp">MCP</a>\n',
            '      <a href="#ladder">Enforcement</a>\n'
+           '      <a href="#interop">Interop</a>\n'
            '      <a href="#gateway">Gateway</a>\n'
            '      <a href="#quantum">Post-quantum</a>\n',
            "nav links")
@@ -107,8 +129,12 @@ src = sub1(src, '      <a href="#mcp">MCP</a>\n',
 # 7b · footer index — the full list of sections lives here, not in the nav
 src = sub1(src, '        <a href="#mcp">MCP server</a>\n',
            '        <a href="#mcp">MCP server</a>\n'
+           '        <a href="#band">One governed day</a>\n'
+           '        <a href="#intent">Intent inference</a>\n'
            '        <a href="#ladder">GRO enforcement ladder</a>\n'
            '        <a href="#chain">Attestation chain</a>\n'
+           '        <a href="#manifest">Capability manifest</a>\n'
+           '        <a href="#interop">Platform interop</a>\n'
            '        <a href="#nearmiss">Near-miss feed</a>\n'
            '        <a href="#gateway">Universal model gateway</a>\n'
            '        <a href="#modsec">MODSEC model security</a>\n'
@@ -157,7 +183,7 @@ for b in BANNED:
 # reach the page. These are matched on word boundaries, not as substrings:
 # "nearmiss" contains "armis", and a substring gate that cries wolf is a gate
 # that gets relaxed.
-VENDORS = ["continuum", "dogwood", "armis", "zscaler", "trustwise",
+VENDORS = ["continuum", "dogwood", "greenlight", "armis", "zscaler", "trustwise",
            "trustmodel", "rubrik", "modelop", "aurascape", "kubecost",
            "run:ai", "skypilot", "finout"]
 for v in VENDORS:
@@ -251,11 +277,12 @@ for href in re.findall(r'href="#([^"]+)"', src):
     assert_(href in ids or href == "top", "dangling anchor #%s" % href)
 
 for sec in ("gateway", "modsec", "passport", "quantum", "bench",
-            "band", "ladder", "chain", "nearmiss"):
+            "band", "ladder", "chain", "nearmiss",
+            "interop", "intent", "manifest"):
     assert_('id="%s"' % sec in src, "v%s section #%s missing" % (VERSION, sec))
 
 # every element the new scripts reach for must exist in the markup
-for _js in ("add.js", "add2.js"):
+for _js in ("add.js", "add2.js", "add3.js"):
     for gid in sorted(set(re.findall(r'\$\("([A-Za-z0-9_-]+)"\)', read(_js)))):
         assert_(gid in ids, "%s expects #%s but markup has no such id" % (_js, gid))
 
@@ -287,7 +314,8 @@ _style_txt = "\n".join(re.findall(r"<style>(.*?)</style>", src, re.S))
 _used = set()
 for frag in ("sec_gateway.html", "sec_passport.html", "sec_quantum.html",
              "sec_bench.html", "sec_band.html", "sec_gro.html",
-             "sec_chain.html", "sec_nearmiss.html"):
+             "sec_chain.html", "sec_nearmiss.html",
+             "sec_interop.html", "sec_intent.html", "sec_manifest.html"):
     for attr in re.findall(r'class="([^"]+)"', read(frag)):
         _used.update(t for t in attr.split() if t)
 _missing = sorted(c for c in _used
@@ -300,8 +328,33 @@ assert_(not _missing, "class(es) used with no CSS rule: %s" % ", ".join(_missing
 _nav = re.search(r'<nav class="nav-links"[^>]*>(.*?)</nav>', src, re.S)
 assert_(_nav, "nav-links block not found")
 _nlinks = len(re.findall(r"<a ", _nav.group(1)))
-assert_(_nlinks <= 10, "%d nav links — the row wraps over the hero past 10"
-        % _nlinks)
+# -- v1.12.0: the figures on the page must be the ones in the registry ------
+# 245 intents in 14 families over 5 risk bands, 73 of them CRITICAL, and 13
+# behavioural signatures of which exactly 3 depend on the capability
+# manifest. These are read off the shipped code, not off a commit message —
+# the router docstring says "250+", which is wrong by five.
+assert_("245 intents" in src, "intent registry size missing or restated")
+assert_(not re.search(r"\d{3}\+?\s*(?:hierarchical\s+)?intent", low_i(src).replace("245 intents", "")),
+        'the registry holds 245; no other intent count may ship '
+        '(the router docstring says "250+", which is wrong by five)')
+assert_("14 families" in src, "intent family count missing")
+assert_("73 of the 245" in src, "critical-band count missing")
+for _sig in ("VBTR-2026-012", "VBTR-2026-013"):
+    assert_(_sig in src, "manifest signature %s missing" % _sig)
+assert_("3 of 13 signatures" in src, "manifest-dependent signature count missing")
+
+# the interop argument only works if the page says it verifies rather than
+# issues. A later edit that softens this into "VARC identity" breaks the
+# whole section's premise, so it is pinned.
+assert_("identity verified, never reissued" in src, "interop verdict lost")
+for _claim in ("varc issues the identity", "our own identity token",
+               "replaces the platform"):
+    assert_(_claim not in low_i(src), "interop overclaim on the page: %s" % _claim)
+
+# measured v1.12.0: 11 links hold one row down to 1024px, where the nav
+# hides entirely. The CTA sits on its own baseline and is not in the row.
+assert_(_nlinks <= 11, "%d nav links — measured, the row holds 11 and\n"
+        "        wraps over the hero at 12" % _nlinks)
 assert_(re.search(r"\.nav-links\{[^}]*flex-wrap:nowrap", _sty),
         "the nav must be pinned to one line")
 
@@ -321,7 +374,7 @@ assert_('rel="canonical"' in src, "index.html must declare a canonical")
 
 # reduced motion, on every animated surface
 assert_("prefers-reduced-motion" in src, "no reduced-motion block in CSS")
-assert_(src.count('matchMedia("(prefers-reduced-motion: reduce)")') >= 3,
+assert_(src.count('matchMedia("(prefers-reduced-motion: reduce)")') >= 4,
         "the new instruments must honour reduced motion")
 
 # the logo must survive
@@ -331,7 +384,7 @@ assert_("fonts.googleapis.com" in src, "font link lost")
 # every inline script must parse — a missing IIFE close kills a whole block
 # while the page still renders, so this is checked rather than eyeballed
 blocks = re.findall(r"<script>(.*?)</script>", src, re.S)
-assert_(len(blocks) == 7, "expected 7 inline script blocks, found %d" % len(blocks))
+assert_(len(blocks) == 8, "expected 8 inline script blocks, found %d" % len(blocks))
 for i, blk in enumerate(blocks):
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
         f.write(blk)
