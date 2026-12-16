@@ -21,7 +21,7 @@ async function run(b, w, h, reduce) {
   // scroll the INSTRUMENT into view, not its section: the panels sit below
   // the prose, so aligning the section top leaves them off screen and they
   // correctly stay paused — which looks like a stall but is the design.
-  for (const id of ['iop', 'itn', 'mfd']) {
+  for (const id of ['iop', 'itn', 'mfd', 'sct']) {
     await p.evaluate(s => document.getElementById(s)
       .scrollIntoView({block: 'center'}), id);
     await p.waitForTimeout(reduce ? 1600 : 6000);
@@ -42,11 +42,17 @@ async function run(b, w, h, reduce) {
       mfdOn:   document.querySelectorAll('#mfdG .mfd-r.on').length,
       mfdHit:  document.querySelectorAll('#mfdG .mfd-r.on.hit').length,
       mfdVd:   t('mfdVd').trim(),
+      sctCells: document.querySelectorAll('#sctG .sct-c').length,
+      sctOn:    document.querySelectorAll('#sctG .sct-c.on').length,
+      sctHit:   document.querySelectorAll('#sctG .sct-c.on.hit').length,
+      sctQ:     t('sctQ').trim(),
+      sctWhy:   t('sctWhy').trim(),
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
       // the new CSS must actually be reachable, not just present
       iopDisp: getComputedStyle(document.querySelector('.iop-r')).display,
       itnDisp: getComputedStyle(document.querySelector('.itn-r')).display,
-      mfdDisp: getComputedStyle(document.querySelector('.mfd-r')).display
+      mfdDisp: getComputedStyle(document.querySelector('.mfd-r')).display,
+      sctDisp: getComputedStyle(document.querySelector('.sct-g')).display
     };
   });
 
@@ -62,6 +68,10 @@ async function run(b, w, h, reduce) {
   ck('manifest 3 rows, all compared', r.mfdRows === 3 && r.mfdOn === 3, [r.mfdRows, r.mfdOn]);
   ck('manifest 2 violations fired', r.mfdHit === 2, r.mfdHit);
   ck('manifest terminal verdict', /HOLD, then REFUSE/.test(r.mfdVd), r.mfdVd.slice(0, 60));
+  ck('sectors 3 profiles, all evaluated', r.sctCells === 3 && r.sctOn === 3, [r.sctCells, r.sctOn]);
+  ck('sectors exactly 1 held', r.sctHit === 1, r.sctHit);
+  ck('sectors terminal verdict', /the sector moved the line/.test(r.sctWhy), r.sctWhy);
+  ck('sct-g rule reachable', r.sctDisp === 'grid', r.sctDisp);
   ck('iop-r rule reachable', r.iopDisp === 'grid', r.iopDisp);
   ck('itn-r rule reachable', r.itnDisp === 'grid', r.itnDisp);
   ck('mfd-r rule reachable', r.mfdDisp === 'grid', r.mfdDisp);

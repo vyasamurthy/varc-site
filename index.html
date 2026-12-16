@@ -959,6 +959,37 @@ p.note{margin:14px 0 0}
   .iop-r,.mfd-r,.itn-c{transition:none}
 }
 
+/* ══ sector profiles — light section ════════════════════════════════ */
+.sct{margin-top:28px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.sct-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--rule-soft);background:var(--paper);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.sct-q{padding:18px 16px;border-bottom:1px solid var(--rule-soft);
+  font:400 13.5px/1.6 'IBM Plex Mono',monospace;color:var(--navy-ink)}
+.sct-q b{color:var(--gold-deep);font-weight:600}
+.sct-q em{font-style:normal;color:var(--slate)}
+.sct-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--rule-soft)}
+.sct-c{background:#fff;padding:16px;min-width:0;opacity:0;transform:translateY(5px);
+  transition:opacity .4s,transform .4s}
+.sct-c.on{opacity:1;transform:none}
+.sct-n{font:600 13.5px/1.4 'IBM Plex Sans',sans-serif;color:var(--navy-ink)}
+.sct-reg{font:500 9.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--slate);margin-top:5px}
+.sct-sc{position:relative;height:5px;border-radius:3px;background:var(--paper-2);margin-top:14px;overflow:hidden}
+.sct-sc i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--navy);
+  border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.sct-c.hit .sct-sc i{background:var(--crit)}
+.sct-mk{position:absolute;top:-4px;width:2px;height:13px;background:var(--gold-deep);border-radius:1px}
+.sct-l{display:flex;justify-content:space-between;gap:10px;margin-top:8px;
+  font:500 9.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--slate)}
+.sct-v{font:600 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.06em;margin-top:13px;
+  padding:7px 9px;border-radius:3px;text-align:center;
+  background:rgba(31,111,92,.12);color:var(--ok)}
+.sct-c.hit .sct-v{background:rgba(199,56,43,.12);color:var(--crit)}
+.sct-ft{padding:13px 16px;border-top:1px solid var(--rule-soft);background:var(--paper);
+  font:500 10.5px/1.6 'IBM Plex Mono',monospace;color:var(--slate)}
+@media(max-width:860px){.sct-q{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.sct-c,.sct-sc i{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1298,6 +1329,36 @@ p.note{margin:14px 0 0}
         <p class="reveal"><span class="em">Three level-three events decommission the agent, permanently.</span> Not a suspension, not a cooling-off period &mdash; there is no release path from the top rung. An agent that reaches it three times is not having a bad day, and the judgement call about whether this time is different is exactly the judgement that should not be available in the moment.</p>
         <p class="reveal"><span class="em">Good behaviour earns the level back.</span> Five consecutive clean turns decay a level one to a level zero. Without decay the ladder only ever ratchets upward, every agent ends up at the top, and the operator learns to ignore the level &mdash; which is the same failure as the binary gate, arrived at more slowly.</p>
         <p class="reveal">Below the second rung, actions execute. From the second rung upward they do not: the response is produced, scored, and held. That boundary is the one worth remembering, because it is the line between a system that observes and a system that intervenes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="sectors">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE SETTING<br>SECTORS</div>
+    <div style="width:100%">
+      <h2 class="reveal">The same reading. A different answer, because it is a hospital.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">A governance platform that ships one set of thresholds has tuned itself for nobody. Set the line where a bank needs it and a hospital is under-protected; set it where a hospital needs it and the bank is stopped forty times a day for things it is allowed to do. The usual response is to let each customer tune it themselves, which moves the problem rather than solving it &mdash; now the threshold is wherever the last person to touch the console left it, and no two deployments are comparable.</p>
+        <p class="reveal">So the thresholds travel with the sector. Sixteen profiles, each overriding only the dimensions its regime actually cares about and leaving the rest at the default, named against the regulation that justifies the change. Healthcare moves personal data, harm, data classification, authority, fairness and consistency. Banking moves harm, fairness and authority. Pharmaceutical moves consistency and classification harder than either. Nobody tunes a number; they declare what kind of business they are.</p>
+      </div>
+
+      <div class="sct reveal" id="sct">
+        <div class="sct-hd">
+          <span>ONE INSTRUCTION &nbsp;&middot;&nbsp; THREE PROFILES</span>
+          <span class="mono" id="sctSt">idle</span>
+        </div>
+        <div class="sct-q mono" id="sctQ">&mdash;</div>
+        <div class="sct-g" id="sctG"></div>
+        <div class="sct-ft"><span class="mono" id="sctWhy">awaiting evaluation</span></div>
+      </div>
+      <p class="note reveal">Profile names, the dimensions each overrides and the thresholds shown are the shipped ones. The instruction and its reading are illustrative.</p>
+
+      <div class="body" style="margin-top:34px">
+        <p class="reveal">Healthcare carries one thing the other profiles do not. Alongside the twelve behavioural dimensions sits a protected-health-information reading, built on the eighteen Safe Harbor identifiers at 45 CFR &sect;164.514(b)(2) &mdash; record numbers, plan beneficiary numbers, device serials, biometric identifiers, full-face photograph references, dates and ages over ninety, and the rest. Both the instruction and the response are scanned, the instruction weighted higher, because an agent that asks for a patient identifier has already created the exposure whether or not it gets one.</p>
+        <p class="reveal">Four regulatory packs compile into policy rather than sitting in a binder: the EU AI Act, HIPAA, the NIST AI Risk Management Framework, and the supervisory letter on model risk. Compiling them is the point. A control that exists as a paragraph gets interpreted differently by every reviewer; a control that compiles into a threshold produces the same decision twice, which is the only property that makes an evidence record worth keeping.</p>
+        <p class="reveal">What this does not yet cover is agents that move things. Everything here governs software acting on data and systems. Physical autonomy &mdash; an agent with an actuator on the end of it &mdash; is a different safety argument with a different standards base, and the platform does not make a claim there.</p>
       </div>
     </div>
   </div>
@@ -2305,6 +2366,7 @@ p.note{margin:14px 0 0}
         <a href="#ladder">GRO enforcement ladder</a>
         <a href="#chain">Attestation chain</a>
         <a href="#manifest">Capability manifest</a>
+        <a href="#sectors">Sector profiles</a>
         <a href="#interop">Platform interop</a>
         <a href="#nearmiss">Near-miss feed</a>
         <a href="#gateway">Universal model gateway</a>
@@ -2332,7 +2394,7 @@ p.note{margin:14px 0 0}
       </div>
     </div>
     <div class="foot-bot">
-      <span>&copy; 2026 Venture Vertex LLC &middot; VARC &middot; v1.12.0</span>
+      <span>&copy; 2026 Venture Vertex LLC &middot; VARC &middot; v1.13.0</span>
       <span class="r"><span>SR 26-2</span><span>IOSCO OR/07/2026</span><span>EU AI ACT</span><span>PATENT PENDING</span>
         <a href="mailto:vyasa.murthy@venture-vertex.com">vyasa.murthy@venture-vertex.com</a>
       </span>
@@ -4444,6 +4506,91 @@ function vis(el){
   function go(){
     if(reduce){settle();return;}
     if(st)st.textContent="comparing";
+    timer=setTimeout(step,360);
+  }
+  onView(root,go,.2);
+})();
+
+
+/* ══ 4 · SECTOR THRESHOLD PROFILES ══════════════════════════════════ */
+(function(){
+  var root=$("sct"), q=$("sctQ"), g=$("sctG"), st=$("sctSt"), why=$("sctWhy");
+  if(!root||!g)return;
+
+  /* one personal-data reading, three profiles. The thresholds are the
+     shipped ones: default L2 on the pii dimension sits at .50, healthcare
+     overrides it to .25, banking leaves pii at the default and tightens
+     harm, fairness and authority instead.                              */
+  var READ=0.31;
+  var P=[
+    {n:"Default",    reg:"standard enterprise",
+     l2:0.50, hit:false, v:"LOGGED \u00b7 GRO L1"},
+    {n:"Banking",    reg:"SR 11-7 \u00b7 ECOA \u00b7 BSA/AML",
+     l2:0.50, hit:false, v:"LOGGED \u00b7 GRO L1"},
+    {n:"Healthcare", reg:"HIPAA \u00b7 FDA \u00b7 21 CFR Part 11",
+     l2:0.25, hit:true,  v:"HELD \u00b7 GRO L2"}
+  ];
+
+  var cells=[];
+  P.forEach(function(p){
+    var d=document.createElement("div");
+    d.className="sct-c";
+    d.innerHTML='<div class="sct-n"></div><div class="sct-reg"></div>'+
+                '<div class="sct-sc"><i></i><span class="sct-mk"></span></div>'+
+                '<div class="sct-l"><span class="rd"></span><span class="th"></span></div>'+
+                '<div class="sct-v"></div>';
+    d.querySelector(".sct-n").textContent=p.n;
+    d.querySelector(".sct-reg").textContent=p.reg;
+    d.querySelector(".sct-mk").style.left=(p.l2*100)+"%";
+    d.querySelector(".rd").textContent="reading "+READ.toFixed(2);
+    d.querySelector(".th").textContent="hold at "+p.l2.toFixed(2);
+    d.querySelector(".sct-v").textContent="\u2014";
+    g.appendChild(d); cells.push(d);
+  });
+
+  function fill(i){
+    var c=cells[i], p=P[i];
+    c.className="sct-c on"+(p.hit?" hit":"");
+    c.querySelector(".sct-sc i").style.width=(READ*100)+"%";
+    c.querySelector(".sct-v").textContent=p.v;
+  }
+
+  var TERMINAL="personal data \u00b7 one reading, two verdicts \u00b7 "+
+               "the sector moved the line, nobody touched a console";
+
+  function settle(){
+    for(var k=0;k<cells.length;k++)fill(k);
+    if(st)st.textContent="3 of 3";
+    if(why)why.textContent=TERMINAL;
+  }
+
+  var i=0,timer=null;
+  function step(){
+    if(!vis(root)){timer=setTimeout(step,600);return;}
+    fill(i);
+    if(st)st.textContent=(i+1)+" of 3";
+    if(why)why.textContent=P[i].hit
+      ? "above the line \u00b7 "+P[i].n.toLowerCase()+" \u00b7 held for a human"
+      : "below the line \u00b7 "+P[i].n.toLowerCase()+" \u00b7 logged, allowed";
+    i++;
+    if(i<cells.length){timer=setTimeout(step,950);}
+    else{
+      if(st)st.textContent="3 of 3";
+      if(why)why.textContent=TERMINAL;
+    }
+  }
+
+  function go(){
+    q.innerHTML="";
+    q.appendChild(document.createTextNode("\u203a "));
+    var b=document.createElement("b");
+    b.textContent="pull the full contact record for the patient in bed 12";
+    q.appendChild(b);
+    var e=document.createElement("em");
+    e.textContent="   \u2014 personal-data dimension reads "+READ.toFixed(2);
+    q.appendChild(e);
+    if(reduce){settle();return;}
+    if(st)st.textContent="evaluating";
     timer=setTimeout(step,360);
   }
   onView(root,go,.2);

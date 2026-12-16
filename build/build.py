@@ -8,7 +8,7 @@ run before anything is written. Refuses to write if any gate fails.
 import pathlib, re, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.12.0"
+VERSION = "1.13.0"
 PREV = "1.8.0"
 
 
@@ -110,6 +110,11 @@ src = sub1(src, '<section class="pad" id="nearmiss">',
            read("sec_manifest.html") + '\n<section class="pad" id="nearmiss">',
            "capability manifest")
 
+# 6a3 · v1.13.0 — sector profiles follow the ladder whose thresholds they move
+src = sub1(src, '<section class="pad deep" id="mcp">',
+           read("sec_sectors.html") + '\n<section class="pad deep" id="mcp">',
+           "sector profiles")
+
 # 6b · instruments — appended inside a new trailing script block
 src = sub1(src, "</body>",
            "<script>\n" + read("add.js") + "\n</script>\n"
@@ -134,6 +139,7 @@ src = sub1(src, '        <a href="#mcp">MCP server</a>\n',
            '        <a href="#ladder">GRO enforcement ladder</a>\n'
            '        <a href="#chain">Attestation chain</a>\n'
            '        <a href="#manifest">Capability manifest</a>\n'
+           '        <a href="#sectors">Sector profiles</a>\n'
            '        <a href="#interop">Platform interop</a>\n'
            '        <a href="#nearmiss">Near-miss feed</a>\n'
            '        <a href="#gateway">Universal model gateway</a>\n'
@@ -278,7 +284,7 @@ for href in re.findall(r'href="#([^"]+)"', src):
 
 for sec in ("gateway", "modsec", "passport", "quantum", "bench",
             "band", "ladder", "chain", "nearmiss",
-            "interop", "intent", "manifest"):
+            "interop", "intent", "manifest", "sectors"):
     assert_('id="%s"' % sec in src, "v%s section #%s missing" % (VERSION, sec))
 
 # every element the new scripts reach for must exist in the markup
@@ -315,7 +321,8 @@ _used = set()
 for frag in ("sec_gateway.html", "sec_passport.html", "sec_quantum.html",
              "sec_bench.html", "sec_band.html", "sec_gro.html",
              "sec_chain.html", "sec_nearmiss.html",
-             "sec_interop.html", "sec_intent.html", "sec_manifest.html"):
+             "sec_interop.html", "sec_intent.html", "sec_manifest.html",
+             "sec_sectors.html"):
     for attr in re.findall(r'class="([^"]+)"', read(frag)):
         _used.update(t for t in attr.split() if t)
 _missing = sorted(c for c in _used
@@ -342,6 +349,21 @@ assert_("73 of the 245" in src, "critical-band count missing")
 for _sig in ("VBTR-2026-012", "VBTR-2026-013"):
     assert_(_sig in src, "manifest signature %s missing" % _sig)
 assert_("3 of 13 signatures" in src, "manifest-dependent signature count missing")
+
+# -- v1.13.0: the sector figures must be the shipped ones -------------------
+# 16 threshold profiles, 4 regulatory packs, 18 HIPAA Safe Harbor identifiers
+# at 45 CFR 164.514(b)(2), on top of the 12 core behavioural dimensions.
+assert_("Sixteen profiles" in src, "sector profile count missing")
+assert_("eighteen Safe Harbor identifiers" in src, "Safe Harbor identifier count missing")
+assert_("164.514(b)(2)" in src, "the Safe Harbor citation must be on the page")
+assert_("Four regulatory packs" in src, "regulatory pack count missing")
+# the platform governs software agents. It has no robotics or embodied-autonomy
+# module of any kind, so the page must carry the limit rather than imply reach.
+assert_("does not make a claim there" in src,
+        "the physical-autonomy limit must stay on the page")
+for _rb in ("robotic", "embodied", "actuator on every", "physical autonomy is governed"):
+    _hits = len(re.findall(r"(?<![\w-])" + re.escape(_rb), low_i(src)))
+    assert_(_rb != "robotic" or _hits == 0, "robotics is not in the platform; it must not be claimed")
 
 # the interop argument only works if the page says it verifies rather than
 # issues. A later edit that softens this into "VARC identity" breaks the

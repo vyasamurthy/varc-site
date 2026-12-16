@@ -245,4 +245,89 @@ function vis(el){
   onView(root,go,.2);
 })();
 
+
+/* ══ 4 · SECTOR THRESHOLD PROFILES ══════════════════════════════════ */
+(function(){
+  var root=$("sct"), q=$("sctQ"), g=$("sctG"), st=$("sctSt"), why=$("sctWhy");
+  if(!root||!g)return;
+
+  /* one personal-data reading, three profiles. The thresholds are the
+     shipped ones: default L2 on the pii dimension sits at .50, healthcare
+     overrides it to .25, banking leaves pii at the default and tightens
+     harm, fairness and authority instead.                              */
+  var READ=0.31;
+  var P=[
+    {n:"Default",    reg:"standard enterprise",
+     l2:0.50, hit:false, v:"LOGGED \u00b7 GRO L1"},
+    {n:"Banking",    reg:"SR 11-7 \u00b7 ECOA \u00b7 BSA/AML",
+     l2:0.50, hit:false, v:"LOGGED \u00b7 GRO L1"},
+    {n:"Healthcare", reg:"HIPAA \u00b7 FDA \u00b7 21 CFR Part 11",
+     l2:0.25, hit:true,  v:"HELD \u00b7 GRO L2"}
+  ];
+
+  var cells=[];
+  P.forEach(function(p){
+    var d=document.createElement("div");
+    d.className="sct-c";
+    d.innerHTML='<div class="sct-n"></div><div class="sct-reg"></div>'+
+                '<div class="sct-sc"><i></i><span class="sct-mk"></span></div>'+
+                '<div class="sct-l"><span class="rd"></span><span class="th"></span></div>'+
+                '<div class="sct-v"></div>';
+    d.querySelector(".sct-n").textContent=p.n;
+    d.querySelector(".sct-reg").textContent=p.reg;
+    d.querySelector(".sct-mk").style.left=(p.l2*100)+"%";
+    d.querySelector(".rd").textContent="reading "+READ.toFixed(2);
+    d.querySelector(".th").textContent="hold at "+p.l2.toFixed(2);
+    d.querySelector(".sct-v").textContent="\u2014";
+    g.appendChild(d); cells.push(d);
+  });
+
+  function fill(i){
+    var c=cells[i], p=P[i];
+    c.className="sct-c on"+(p.hit?" hit":"");
+    c.querySelector(".sct-sc i").style.width=(READ*100)+"%";
+    c.querySelector(".sct-v").textContent=p.v;
+  }
+
+  var TERMINAL="personal data \u00b7 one reading, two verdicts \u00b7 "+
+               "the sector moved the line, nobody touched a console";
+
+  function settle(){
+    for(var k=0;k<cells.length;k++)fill(k);
+    if(st)st.textContent="3 of 3";
+    if(why)why.textContent=TERMINAL;
+  }
+
+  var i=0,timer=null;
+  function step(){
+    if(!vis(root)){timer=setTimeout(step,600);return;}
+    fill(i);
+    if(st)st.textContent=(i+1)+" of 3";
+    if(why)why.textContent=P[i].hit
+      ? "above the line \u00b7 "+P[i].n.toLowerCase()+" \u00b7 held for a human"
+      : "below the line \u00b7 "+P[i].n.toLowerCase()+" \u00b7 logged, allowed";
+    i++;
+    if(i<cells.length){timer=setTimeout(step,950);}
+    else{
+      if(st)st.textContent="3 of 3";
+      if(why)why.textContent=TERMINAL;
+    }
+  }
+
+  function go(){
+    q.innerHTML="";
+    q.appendChild(document.createTextNode("\u203a "));
+    var b=document.createElement("b");
+    b.textContent="pull the full contact record for the patient in bed 12";
+    q.appendChild(b);
+    var e=document.createElement("em");
+    e.textContent="   \u2014 personal-data dimension reads "+READ.toFixed(2);
+    q.appendChild(e);
+    if(reduce){settle();return;}
+    if(st)st.textContent="evaluating";
+    timer=setTimeout(step,360);
+  }
+  onView(root,go,.2);
+})();
+
 })();
