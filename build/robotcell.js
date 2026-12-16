@@ -108,7 +108,7 @@ var ROB = [
   ["ROB-MOTION","Motion limits: volumes, closed zones, tool size, routes","PARTIAL"],
   ["ROB-SEPARATION","Speed against the distance to the nearest person","PARTIAL"],
   ["ROB-PERMIT","Signed, short-lived motion permits","PARTIAL"],
-  ["ROB-LEASE","Lease and revocation: a robot that stops when it loses contact","PARTIAL"],
+  ["ROB-LEASE","Lease and revocation: permits that lapse when the robot loses contact","PARTIAL"],
   ["ROB-EDGE","Robot-side permit check that works offline","PARTIAL"],
   ["ROB-ATTEST","Device identity and firmware integrity at the moment of a command","PARTIAL"],
   ["ROB-HISTORY","Sequence, quantity over time and two-person control","PARTIAL"],

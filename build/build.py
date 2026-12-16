@@ -8,7 +8,7 @@ run before anything is written. Refuses to write if any gate fails.
 import pathlib, re, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.14.0"
+VERSION = "1.14.1"
 PREV = "1.8.0"
 
 
@@ -463,6 +463,20 @@ for _need, _msg in (
 ):
     assert_(_need.lower() in _rc.lower(), _msg)
 assert_(_rc.count("SAMPLE") >= 3, "the sub-page must mark its values as synthetic")
+# The readiness table is a copy of the platform's map. It drifts silently when
+# the map changes, so pin what the copy must still say: eleven robotics rows,
+# and exactly these two not built.
+assert_(_rcjs.count('", "PARTIAL"]') + _rcjs.count('","PARTIAL"]') >= 7,
+        "the robotics table lost its PARTIAL rows")
+_notbuilt = re.findall(r'\["(ROB-[0-9A-Z-]+)","[^"]*","NOT_BUILT"\]', _rcjs)
+assert_(sorted(_notbuilt) == ["ROB-25785", "ROB-61508"],
+        "the not-built rows must be exactly ROB-25785 and ROB-61508, found %s" % _notbuilt)
+assert_(len(re.findall(r'\["ROB-[0-9A-Z-]+","', _rcjs)) == 11,
+        "the robotics group has 11 rows in the platform map")
+assert_("permits that lapse when the robot loses contact" in _rcjs,
+        "ROB-LEASE must carry the corrected title, not the one that implied the robot stops")
+assert_("a robot that stops when it loses contact" not in _rcjs,
+        "the superseded ROB-LEASE title overclaims and must not ship")
 assert_("64/204,769" not in _rc and "64/204769" not in _rc,
         "the application number must not appear on a public page")
 for _v in VENDORS:
