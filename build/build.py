@@ -8,7 +8,7 @@ run before anything is written. Refuses to write if any gate fails.
 import pathlib, re, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).parent
-VERSION = "1.13.0"
+VERSION = "1.14.0"
 PREV = "1.8.0"
 
 
@@ -115,6 +115,11 @@ src = sub1(src, '<section class="pad deep" id="mcp">',
            read("sec_sectors.html") + '\n<section class="pad deep" id="mcp">',
            "sector profiles")
 
+# 6a4 · v1.14.0 — motion, published as a concept and labelled as one
+src = sub1(src, '<section class="pad" id="nearmiss">',
+           read("sec_robotics.html") + '\n<section class="pad" id="nearmiss">',
+           "robotics concept")
+
 # 6b · instruments — appended inside a new trailing script block
 src = sub1(src, "</body>",
            "<script>\n" + read("add.js") + "\n</script>\n"
@@ -140,6 +145,7 @@ src = sub1(src, '        <a href="#mcp">MCP server</a>\n',
            '        <a href="#chain">Attestation chain</a>\n'
            '        <a href="#manifest">Capability manifest</a>\n'
            '        <a href="#sectors">Sector profiles</a>\n'
+           '        <a href="/robot-cell.html">Robot cell (concept)</a>\n'
            '        <a href="#interop">Platform interop</a>\n'
            '        <a href="#nearmiss">Near-miss feed</a>\n'
            '        <a href="#gateway">Universal model gateway</a>\n'
@@ -284,7 +290,7 @@ for href in re.findall(r'href="#([^"]+)"', src):
 
 for sec in ("gateway", "modsec", "passport", "quantum", "bench",
             "band", "ladder", "chain", "nearmiss",
-            "interop", "intent", "manifest", "sectors"):
+            "interop", "intent", "manifest", "sectors", "robotics"):
     assert_('id="%s"' % sec in src, "v%s section #%s missing" % (VERSION, sec))
 
 # every element the new scripts reach for must exist in the markup
@@ -322,7 +328,7 @@ for frag in ("sec_gateway.html", "sec_passport.html", "sec_quantum.html",
              "sec_bench.html", "sec_band.html", "sec_gro.html",
              "sec_chain.html", "sec_nearmiss.html",
              "sec_interop.html", "sec_intent.html", "sec_manifest.html",
-             "sec_sectors.html"):
+             "sec_sectors.html", "sec_robotics.html"):
     for attr in re.findall(r'class="([^"]+)"', read(frag)):
         _used.update(t for t in attr.split() if t)
 _missing = sorted(c for c in _used
@@ -357,13 +363,26 @@ assert_("Sixteen profiles" in src, "sector profile count missing")
 assert_("eighteen Safe Harbor identifiers" in src, "Safe Harbor identifier count missing")
 assert_("164.514(b)(2)" in src, "the Safe Harbor citation must be on the page")
 assert_("Four regulatory packs" in src, "regulatory pack count missing")
-# the platform governs software agents. It has no robotics or embodied-autonomy
-# module of any kind, so the page must carry the limit rather than imply reach.
-assert_("does not make a claim there" in src,
-        "the physical-autonomy limit must stay on the page")
-for _rb in ("robotic", "embodied", "actuator on every", "physical autonomy is governed"):
-    _hits = len(re.findall(r"(?<![\w-])" + re.escape(_rb), low_i(src)))
-    assert_(_rb != "robotic" or _hits == 0, "robotics is not in the platform; it must not be claimed")
+# Robotics is published as a concept, not as shipping product. The claim may
+# appear only with all four limits beside it, and only while the page still
+# says plainly that this part is a concept.
+_rob = re.search(r'<section[^>]*id="robotics".*?</section>', src, re.S)
+assert_(_rob is not None, "the robotics section is missing")
+_rt = _rob.group(0).lower()
+for _need, _msg in (
+    ("never run on a robot", "the robotics section must say it has not run on a robot"),
+    ("not a safety function", "the robotics section must deny being a safety function"),
+    ("iec 61508", "the robotics section must name a standard it is not mapped to"),
+    ("iso 10218", "the robotics section must name a standard it is not mapped to"),
+    ("compliance stays with the integrator", "compliance must sit with the operator"),
+    ("concept rather than as shipping product", "the section must label itself a concept"),
+):
+    assert_(_need in _rt, _msg)
+# and nowhere outside that section may the site imply motion is shipping
+_rest = src[:_rob.start()] + src[_rob.end():]
+for _claim in ("governs surgical", "certified safety function",
+               "running on a real robot", "deployed on a robot"):
+    assert_(_claim not in low_i(_rest), "robotics overclaim on the page: %s" % _claim)
 
 # the interop argument only works if the page says it verifies rather than
 # issues. A later edit that softens this into "VARC identity" breaks the
@@ -426,6 +445,41 @@ SITE = HERE.parent
 snap = src.replace(CANON, CANON + '\n<meta name="robots" content="noindex,follow">', 1)
 assert_('name="robots"' in snap and 'name="robots"' not in src,
         "noindex must appear on the snapshot and never on index.html")
+
+# ── the robot-cell sub-page ───────────────────────────────────────────────
+# Built from its own source plus the shared instrument script. It carries the
+# four status limits in its own markup, so the page cannot travel without them.
+_rc = read("page_robotcell.html")
+_rcjs = read("robotcell.js")
+assert_("__ROBOTCELL_JS__" in _rc, "the sub-page has no slot for its script")
+_rc = _rc.replace("__ROBOTCELL_JS__", _rcjs)
+
+for _need, _msg in (
+    ("never run on a real robot", "the sub-page must say it has not run on a robot"),
+    ("not a safety function", "the sub-page must deny being a safety function"),
+    ("IEC 61508", "the sub-page must name a standard it is not mapped to"),
+    ("ISO 10218", "the sub-page must name a standard it is not mapped to"),
+    ("compliance stays with the integrator", "the sub-page must leave compliance with the operator"),
+):
+    assert_(_need.lower() in _rc.lower(), _msg)
+assert_(_rc.count("SAMPLE") >= 3, "the sub-page must mark its values as synthetic")
+assert_("64/204,769" not in _rc and "64/204769" not in _rc,
+        "the application number must not appear on a public page")
+for _v in VENDORS:
+    assert_(_v not in _rc.lower(), "vendor name %r on the sub-page" % _v)
+for _id in sorted(set(re.findall(r'\$\("([A-Za-z0-9_]+)"\)', _rcjs))
+                  | set(re.findall(r'getElementById\("([A-Za-z0-9_]+)"\)', _rcjs))):
+    assert_('id="%s"' % _id in _rc,
+            "sub-page script reaches #%s, which is not in its markup" % _id)
+
+with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as _f:
+    _f.write(_rcjs)
+    _rp = _f.name
+_rr = subprocess.run(["node", "--check", _rp], capture_output=True, text=True)
+assert_(_rr.returncode == 0, "the sub-page script does not parse:\n%s" % _rr.stderr[:400])
+
+(SITE / "robot-cell.html").write_text(_rc, encoding="utf-8")
+print("ok  robot-cell.html  %.1f KB" % (len(_rc.encode()) / 1024))
 
 out = SITE / ("varc-website-v%s.html" % VERSION)
 out.write_text(snap)

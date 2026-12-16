@@ -1,0 +1,38 @@
+<section class="pad deep" id="robotics">
+  <div class="wrap act">
+    <div class="act-tag reveal">THE NEXT SURFACE<br>MOTION</div>
+    <div style="width:100%">
+      <h2 class="reveal">When the agent's output is movement, not text.</h2>
+      <div class="body" style="margin-top:24px">
+        <p class="reveal">Everything else on this page governs software acting on data and systems. A command that moves a physical thing is a different problem, and it is the one customers with a plant or a lab ask about first. The question is the same shape &mdash; was this command inside what the owner allowed, given what the cell was doing &mdash; but three details change the answer. The agent supplies its own numbers, so a check that reads them proves nothing. The gate's answer travels over a network and the machine acts a moment later, so that answer can be replayed or attached to a different command. And when the service goes away, a machine that only waits for a yes has nothing left to tell it to stop.</p>
+        <p class="reveal">So the command carries a short-lived signed permit, and a small verifier on the machine checks it with no network and judges the limits again against the machine's own sensors. Judged once by the gate, once by the robot. The limits are the owner's: their frame, their units, their closed zones, their separation table.</p>
+      </div>
+
+      <div class="lyr reveal">
+        <div class="lyr-r">
+          <div class="lyr-k">built and tested</div>
+          <div class="lyr-v">A 22-check end-to-end run against a running instance, and 25 of 25 conformance cases against the robot-side verifier, exercising fourteen distinct refusal codes. Every value in those runs is synthetic.</div>
+        </div>
+        <div class="lyr-r">
+          <div class="lyr-k">never run on a robot</div>
+          <div class="lyr-v">It has not been run on a real robot, controller or cell. There is no customer, no hospital and no machine in service behind any of it.</div>
+        </div>
+        <div class="lyr-r">
+          <div class="lyr-k">not a safety function</div>
+          <div class="lyr-v">It authorizes a command and records the decision. Protective stops, speed and force monitoring and interlocks stay in the controller and its certified safety parts.</div>
+        </div>
+        <div class="lyr-r">
+          <div class="lyr-k">not certified</div>
+          <div class="lyr-v">No mapping to IEC 61508 or ISO 10218 has been made, and nothing here is certified to any standard. VARC supports readiness; compliance stays with the integrator and the operator.</div>
+        </div>
+      </div>
+
+      <p class="note reveal">This is the one part of VARC published as a concept rather than as shipping product. It is here because the code exists and the limits are worth stating in public, not because it is ready to put near a machine.</p>
+
+      <div class="body" style="margin-top:30px">
+        <p class="reveal">The working page has the cell running: a plan view with the real kinematics, cycling through an allowed command, a target inside a closed zone, a path that sweeps it, a person the gate did not see, altered arguments, a reused permit and a revocation. Alongside it sits the readiness map &mdash; thirty-eight requirements across device makers, hospitals, the European regime and robotics, with the two robotics entries that are not built left visible rather than buried.</p>
+        <p class="reveal"><a class="lnk" href="/robot-cell.html">Open the robot cell &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>

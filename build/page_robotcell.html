@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://varc.live/robot-cell">
+<title>Robot cell authorization &mdash; VARC device governance</title>
+<meta name="description" content="A command-level authorization and evidence layer for AI-originated motion. Built and tested on synthetic values. Never run on a real robot. Not a safety function.">
+<meta property="og:title" content="Robot cell authorization">
+<meta property="og:description" content="Judged once by the gate, once by the robot. A concept piece on VARC device governance.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#24306C;--navy-mid:#1A2454;--navy-deep:#111838;--navy-ink:#0B1029;
+  --gold:#F09018;--gold-lt:#F7B948;--gold-deep:#A8620A;
+  --paper:#F3F5FA;--paper-2:#E9EDF6;--bone:#F6F7FB;
+  --slate:#5A6488;--slate-lt:#8A93B4;
+  --crit:#C7382B;--crit-lt:#FF7A68;
+  --warn:#C77D0A;--ok:#1F6F5C;--ok-lt:#5BD1AE;
+  --rule:rgba(36,48,108,.18);--rule-soft:rgba(36,48,108,.10);--rule-dk:rgba(246,247,251,.15);
+  --gut:clamp(20px,5vw,72px);--maxw:1300px;--col:min(700px,100%);
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--navy-ink);
+  font:400 16px/1.65 'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:400;color:var(--navy);
+  letter-spacing:-.012em;text-wrap:balance;line-height:1.12}
+h1{font-size:clamp(2.1rem,5.2vw,3.5rem)}
+h2{font-size:clamp(1.5rem,3.2vw,2.15rem);line-height:1.18}
+p{margin:0 0 1.1em;max-width:68ch}
+a{color:var(--gold-deep)}
+.eyebrow{font:600 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--gold-deep)}
+.note{font:400 13px/1.6 'IBM Plex Mono',monospace;color:var(--slate);max-width:72ch;margin-top:12px}
+section{padding-block:clamp(44px,6vw,78px);border-top:1px solid var(--rule-soft)}
+
+/* nav, matching the main page */
+.topbar{border-bottom:1px solid var(--rule-soft);background:rgba(243,245,250,.94);
+  backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;
+  gap:20px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+.brand b{font:700 15px/1 'IBM Plex Sans',sans-serif;letter-spacing:.04em}
+.brand span{font:400 9px/1 'IBM Plex Mono',monospace;letter-spacing:.17em;
+  color:var(--slate);text-transform:uppercase;display:block;margin-top:4px}
+.nl{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nl a{font:500 13.5px/1 'IBM Plex Sans',sans-serif;color:var(--navy);
+  text-decoration:none;white-space:nowrap}
+.nl a:hover{color:var(--gold-deep)}
+.nl a.here{color:var(--gold-deep)}
+.nl a.cta{border:1px solid var(--navy);border-radius:4px;padding:9px 14px}
+
+/* hero */
+.hero{padding-block:clamp(42px,6vw,76px) clamp(28px,3vw,40px)}
+.lede{font-size:1.12rem;color:var(--slate);max-width:62ch;margin-top:18px}
+
+/* the status banner carries the limits wherever this page travels */
+.status{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--gold-deep);
+  border-radius:5px;padding:19px 22px;margin-top:30px;display:grid;gap:11px;max-width:860px}
+.status .hd{font:600 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold-deep)}
+.status ul{margin:0;padding-left:1.15em;display:grid;gap:7px}
+.status li{font-size:.93rem;max-width:72ch}
+
+/* the cell */
+.cellwrap{background:#fff;border:1px solid var(--rule);border-radius:6px;
+  overflow:hidden;margin-top:26px}
+.cellhd{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--rule-soft);
+  background:var(--paper-2);font:500 10.5px/1.4 'IBM Plex Mono',monospace;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.cellhd .nm{color:var(--navy-ink);font-weight:600}
+.stage{position:relative;background:#fff;width:100%;aspect-ratio:16/10;max-width:100%}
+canvas{display:block;width:100%;height:100%}
+.ticker{position:absolute;left:14px;top:12px;font:400 11px/1.4 'IBM Plex Mono',monospace;
+  letter-spacing:.05em;color:var(--slate);background:rgba(255,255,255,.88);
+  padding:4px 8px;border-radius:3px;pointer-events:none}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--rule-soft);border-top:1px solid var(--rule-soft)}
+.step{background:#fff;padding:13px 15px;min-width:0;opacity:.34;
+  transition:opacity .35s,background .35s}
+.step.on{opacity:1}
+.step.on.bad{background:rgba(199,56,43,.08)}
+.step.on.good{background:rgba(31,111,92,.07)}
+.step .k{font:600 9.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--slate)}
+.step .v{font-size:.85rem;margin-top:5px;line-height:1.45;word-break:break-word}
+.verdict{padding:15px 16px;border-top:1px solid var(--rule-soft);
+  display:flex;gap:13px;align-items:baseline;flex-wrap:wrap}
+.code{font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;
+  padding:6px 10px;border-radius:3px;white-space:nowrap;
+  background:rgba(31,111,92,.13);color:var(--ok)}
+.code.bad{background:rgba(199,56,43,.11);color:var(--crit)}
+.verdict .why{font-size:.93rem;color:var(--slate);min-width:0;flex:1 1 16rem}
+.cellft{padding:11px 16px;border-top:1px solid var(--rule-soft);background:var(--paper-2);
+  font:400 10.5px/1.5 'IBM Plex Mono',monospace;color:var(--slate);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;
+  background:#fff;color:var(--navy-ink);border:1px solid var(--rule);
+  border-radius:4px;padding:9px 14px;cursor:pointer;
+  transition:border-color .2s,color .2s}
+button:hover{border-color:var(--gold-deep);color:var(--gold-deep)}
+button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+
+/* refusal codes */
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:1px;
+  background:var(--rule-soft);border:1px solid var(--rule);border-radius:6px;
+  overflow:hidden;margin-top:26px}
+.codes div{background:#fff;padding:13px 16px;min-width:0}
+.codes b{font:600 11.5px/1.4 'IBM Plex Mono',monospace;color:var(--gold-deep);
+  display:block;word-break:break-word}
+.codes span{font-size:.85rem;color:var(--slate);display:block;margin-top:4px}
+
+/* readiness */
+.map{border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:26px;background:#fff}
+.maphd{padding:12px 16px;border-bottom:1px solid var(--rule-soft);background:var(--paper-2);
+  font:500 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--slate);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar{display:flex;height:30px;width:100%}
+.bar i{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:1px;
+  background:var(--rule-soft)}
+.legend div{background:#fff;padding:12px 16px;min-width:0}
+.legend .n{font:600 1.2rem/1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.legend .s{font:600 9.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;
+  display:block;margin-top:4px}
+.legend .d{font-size:.83rem;color:var(--slate);margin-top:5px;display:block}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 16px;border-top:1px solid var(--rule-soft);vertical-align:top}
+th{font:600 9.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--slate);white-space:nowrap}
+td:first-child{font:400 11.5px/1.5 'IBM Plex Mono',monospace;white-space:nowrap;color:var(--gold-deep)}
+.pill{font:600 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.07em;padding:4px 8px;
+  border-radius:3px;white-space:nowrap;background:var(--paper-2);color:var(--slate)}
+.pill.BUILT{background:rgba(31,111,92,.14);color:var(--ok)}
+.pill.PARTIAL{background:rgba(240,144,24,.18);color:var(--gold-deep)}
+.pill.NOT_BUILT{background:rgba(199,56,43,.11);color:var(--crit)}
+
+.limits{display:grid;gap:11px;margin-top:22px;padding-left:0;list-style:none}
+.limits li{padding-left:20px;position:relative;font-size:.96rem;max-width:70ch}
+.limits li::before{content:"";position:absolute;left:0;top:.63em;width:8px;height:2px;
+  background:var(--gold-deep)}
+
+footer{border-top:1px solid var(--rule-soft);background:var(--paper-2);
+  padding-block:34px 46px}
+.flinks{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.flinks a{font:500 13px/1 'IBM Plex Sans',sans-serif;color:var(--navy);text-decoration:none}
+.flinks a:hover{color:var(--gold-deep)}
+.fcopy{font:400 11px/1.8 'IBM Plex Mono',monospace;color:var(--slate)}
+
+@media(max-width:760px){
+  .chain{grid-template-columns:repeat(2,1fr)}
+  .stage{aspect-ratio:4/3}
+  .nl{gap:14px}
+  .nl a{font-size:12.5px}
+}
+@media(max-width:440px){.chain{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.step{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" fill="none" stroke="#8A93B4" stroke-width="1.4"/>
+        <path d="M20 7 L32 13 L32 22 C32 28 26 32 20 34 C14 32 8 28 8 22 L8 13 Z" fill="none" stroke="#F7B948" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M15 20 L18.5 24 L25 16" fill="none" stroke="#F7B948" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span style="display:block"><b>VARC</b><span>A Venture Vertex platform</span></span>
+    </a>
+    <div class="nl">
+      <a href="/#problem">The problem</a>
+      <a href="/#ladder">Enforcement</a>
+      <a href="/#interop">Interop</a>
+      <a href="/#sectors">Sectors</a>
+      <a class="here" href="/robot-cell.html">Robot cell</a>
+      <a class="cta" href="/#contact">Request access</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap hero">
+  <div class="eyebrow">Device governance &middot; concept</div>
+  <h1>A robot arm does what it is told.<br>Something has to decide what it is told.</h1>
+  <p class="lede">A command-level authorization and evidence layer for AI-originated motion. Built and tested on synthetic values. Not a safety function.</p>
+
+  <div class="status">
+    <div class="hd">Status, stated plainly</div>
+    <ul>
+      <li>This layer is built and has passed a 22-check end-to-end run against a running instance, and 25 of 25 conformance cases against the robot-side verifier. Every coordinate, speed and distance in those runs is synthetic.</li>
+      <li>It has never run on a real robot, controller or cell. Nothing on this page is a customer, a hospital or a machine in service.</li>
+      <li>It is an authorization and evidence layer. It is not a safety function. Protective stops, speed and force monitoring and interlocks stay in the controller and its certified safety parts.</li>
+      <li>No mapping to IEC 61508 or ISO 10218 has been made, and nothing here is certified to any standard. VARC supports readiness; compliance stays with the integrator and the operator.</li>
+    </ul>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="eyebrow">The problem</div>
+  <h2>Three things go wrong between the instruction and the motor.</h2>
+  <p>An AI agent that can command a robot arm is judged on one thing: was the command inside what the owner of that cell allowed, given what the cell was doing at that moment. In practice the question is hard to answer honestly, for three reasons.</p>
+  <p>The agent supplies its own numbers, so a check that reads them proves nothing. The answer to <em>may I send this</em> arrives over a network and the robot acts a moment later, so that answer can be replayed, delayed, or attached to a different command than the one it was given for. And when the network or the service goes away, a robot that only waits for a yes has nothing left to tell it to stop.</p>
+  <p>So the owner of the cell gets four things: limits written in their own frame, units and coordinates; a decision from the gate recorded in a hash-chained ledger; a short-lived signed permit that travels with the command; and a small verifier on the robot that checks the permit with no network and judges the limits again, against the robot's own sensors rather than the agent's claims.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">The cell</div>
+  <h2>Judged twice. Once by the gate, once by the robot.</h2>
+  <p>A plan view of one cell, running the real two-link kinematics. The work volume, the closed zone, the tool radius and the separation table are the owner's numbers. The sequence cycles through outcomes the shipped conformance vectors actually cover.</p>
+
+  <div class="cellwrap">
+    <div class="cellhd">
+      <span class="nm">CELL arm-1 &middot; frame: cell base (SAMPLE) &middot; units: metres (SAMPLE)</span>
+      <span id="mode">enforcing</span>
+    </div>
+    <div class="stage">
+      <canvas id="cv" width="1280" height="800" role="img"
+        aria-label="Plan view of a robot work cell showing the arm, the allowed work volume, a closed zone, the planned path and a person's position."></canvas>
+      <div class="ticker" id="ticker">scenario 1 of 7</div>
+    </div>
+    <div class="chain">
+      <div class="step" id="s0"><div class="k">1 &middot; agent asks</div><div class="v" id="v0">&mdash;</div></div>
+      <div class="step" id="s1"><div class="k">2 &middot; gate judges</div><div class="v" id="v1">&mdash;</div></div>
+      <div class="step" id="s2"><div class="k">3 &middot; permit travels</div><div class="v" id="v2">&mdash;</div></div>
+      <div class="step" id="s3"><div class="k">4 &middot; robot re-judges</div><div class="v" id="v3">&mdash;</div></div>
+    </div>
+    <div class="verdict">
+      <span class="code" id="code">&mdash;</span>
+      <span class="why" id="why">awaiting a command</span>
+    </div>
+    <div class="cellft">
+      <span id="ledger">ledger &middot; 0 entries</span>
+      <span>every value on this page is SAMPLE</span>
+    </div>
+  </div>
+
+  <div class="ctrls">
+    <button id="prev" type="button">&larr; previous</button>
+    <button id="play" type="button" aria-pressed="true">pause</button>
+    <button id="next" type="button">next &rarr;</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">What the robot refuses</div>
+  <h2>Fourteen distinct refusal codes, exercised by the vectors.</h2>
+  <p>The verifier is the reference implementation. A C++, Rust or ROS port passes when it gives the same answer on every step of the shipped vector file, which carries signed permits and leases, the pinned keys, and the robot's clock and state at each step.</p>
+  <div class="codes" id="codes"></div>
+  <p style="margin-top:24px">A refusal on a limit does not use the permit up, so the command can be retried once the person has moved away. A refusal on the permit itself does.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Readiness</div>
+  <h2>Thirty-eight requirements, with the gaps left visible.</h2>
+  <p>The map is the source of truth for the regulatory-map endpoint, and a test checks it against the code: every file and symbol it names must exist, and an entry that is not fully built must say what is missing. Two robotics entries are marked not built, and they are the two that matter most to anyone who wants to put this near a machine.</p>
+
+  <div class="map">
+    <div class="maphd"><span>38 entries &middot; 6 groups</span><span>status distribution</span></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Ref</th><th>Requirement</th><th>Status</th></tr></thead>
+        <tbody id="rob"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="note">The eleven rows above are the robotics group. The other twenty-seven cover device makers, the European regime, named software standards, hospitals using AI-enabled devices, and evidence integrity.</p>
+</section>
+
+<section class="wrap">
+  <div class="eyebrow">Limits</div>
+  <h2>What this does not do.</h2>
+  <ul class="limits">
+    <li>The gate is a network call. It adds delay and fails closed. It does not run in a real-time loop.</li>
+    <li>The straight-line check is only as true as the controller's interpolation. It sees the tool point grown by the radius the owner gave, not what the arm sweeps.</li>
+    <li>The separation table trusts the controller's report of distance. VARC does not measure it and is not a speed and separation monitor.</li>
+    <li>Expiry and lease expiry are judged on the robot's clock. A wrong clock gives wrong answers.</li>
+    <li>Revocation and the lease reach the robot only if the robot fetches them. A robot that does not require a lease honours a permit until it expires.</li>
+    <li>Two commands asked for at the same instant can both pass a count or budget rule at the gate. Limits that must hold exactly belong in the controller.</li>
+    <li>A design partner with a real controller interface is what turns tested code into a working cell.</li>
+  </ul>
+  <p style="margin-top:26px">If you run a cell and want to be that partner, <a href="/#contact">get in touch</a>.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/">Platform</a>
+      <a href="/#ladder">Enforcement</a>
+      <a href="/#interop">Interop</a>
+      <a href="/#sectors">Sectors</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/support.html">Support</a>
+      <a href="mailto:vyasa.murthy@venture-vertex.com">Contact</a>
+    </div>
+    <div class="fcopy">
+      VARC &middot; a Venture Vertex platform &middot; patent pending<br>
+      Concept material. Synthetic values throughout. Not a certified safety function.<br>
+      &copy; 2026 Venture Vertex LLC &middot; varc.live
+    </div>
+  </div>
+</footer>
+
+<script>
+__ROBOTCELL_JS__
+</script>
+</body>
+</html>
